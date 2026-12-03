@@ -1,7 +1,7 @@
 name: FTP Deployment
 on:
   push:
-    branches: [deploy]
+    branches: [production]
 jobs:
   deploy:
     runs-on: ubuntu-latest
