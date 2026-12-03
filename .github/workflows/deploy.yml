@@ -20,7 +20,7 @@ jobs:
           protocol: ftps 
           local-dir: ./
           server-dir: ./dev202.site.je/htdocs/
-          exclude:
+          exclude: |
             **/.git*
             **/.git*
             **/.git*/**
