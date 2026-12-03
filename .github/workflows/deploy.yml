@@ -1,11 +1,27 @@
-name: CI/CD Pipline
-on: 
+name: FTP Deployment
+on:
   push:
-    branches: [main]
+    branches: [deploy]
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Display message
-        run: echo "Hello world"
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Deploy project
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+
+        with:
+          server: ${{ secrets.FTP_SERVER }} 
+          username: ${{ secrets.FTP_USERNAME }} 
+          password: ${{ secrets.FTP_PASSWORD }} 
+          protocol: ftps 
+          local-dir: ./
+          server-dir: ./dev202.site.je/htdocs/
+          exclude:
+            **/.git*
+            **/.git*
+            **/.git*/**
+            **/README.md

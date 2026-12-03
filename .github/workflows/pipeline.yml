@@ -1,0 +1,11 @@
+name: Welcome
+on: 
+  push:
+    branches: [welcome]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display message
+        run: echo "Hello world"
