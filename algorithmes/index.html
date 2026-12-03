@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="fr" style="--ink: #18352f; --green: #176d53; --lime: #dafa8b; --paper: #f5f5ee; --muted: #53685f; --line: #d7dfd3; --ambient-opacity: 0.32; --relief-angle: 6deg;"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Algorithmes · Régie &amp; projection</title><link id="font-awesome" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"><style>
+:root{--ink:#18352f;--green:#176d53;--lime:#dafa8b;--paper:#f5f5ee;--muted:#53685f;--line:#d7dfd3}*{box-sizing:border-box}body{margin:0;background:#e3e8df;color:var(--ink);font-family:Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:10px 15px}button:hover{background:var(--lime)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b95522;outline-offset:3px}button:disabled{opacity:.4;cursor:default}main{height:calc(100dvh - 65px);display:grid;place-items:center;overflow:hidden}.stage{width:min(100vw,calc((100dvh - 65px)*16/9));aspect-ratio:16/9;container-type:inline-size;position:relative;background:var(--paper);overflow:hidden;box-shadow:0 18px 70px #18352f20}.slide{height:100%;padding:3.8cqw 5.5cqw 4.5cqw;position:relative;animation:enter .6s cubic-bezier(.16,1,.3,1)}@keyframes enter{from{opacity:0;transform:translateX(45px) scale(.98);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:0.8rem;font-weight:700;color:var(--green);display:flex;justify-content:space-between;gap:20px}h1{font-size:4.16rem;letter-spacing:-.055em;line-height:1.04;margin:3cqw 0 1.6cqw;max-width:80cqw}h2{font-size:3.12rem;letter-spacing:-.045em;line-height:1.08;margin:2cqw 0 2.4cqw}h3{font-size:1.28rem;margin:0 0 1cqw}p,li{font-size:1.32rem;line-height:1.5}p{margin:.8cqw 0}.lead{font-size:1.68rem;max-width:73cqw;color:var(--muted)}.accent{color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-items:center}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5cqw}.card{padding:2cqw;border:1px solid var(--line);background:#fffdf7;border-radius:1.5cqw}.card strong{display:block;font-size:1.6rem;margin-bottom:.7cqw}.card p{font-size:1.16rem}.number{font-size:3.2rem;font-weight:750;color:var(--green);line-height:1.1}.tag{display:inline-block;background:var(--lime);padding:.45cqw .9cqw;border-radius:99px;font-size:0.92rem;font-weight:650;margin:.3cqw}.dark{background:var(--ink);color:white;border:0}.dark p{color:#e1ecdf}pre{font-family:Consolas,monospace;white-space:pre-wrap;font-size:1.32rem;line-height:1.6;margin:0;background:var(--ink);color:#f0f8df;padding:2cqw;border-radius:1.3cqw}code{font-family:Consolas,monospace}.foot{position:absolute;bottom:1.7cqw;left:5.5cqw;right:5.5cqw;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8cqw}.speaker{font-weight:750;color:var(--green)}.route{display:flex;align-items:stretch;gap:1cqw;margin:2cqw 0}.route .card{flex:1}.arrow{align-self:center;font-size:1.6rem;color:var(--green)}.big{font-size:4.8rem;font-weight:800;letter-spacing:-.06em}.muted{color:var(--muted)}.cells{display:flex;gap:.6cqw;margin:1.5cqw 0}.cell{flex:1;text-align:center;background:#fff;border:2px solid var(--line);padding:1cqw;border-radius:1cqw;font-size:1.92rem;font-weight:700}.cell small{display:block;font-size:0.8rem;font-weight:400;color:var(--muted)}.cell.on{background:var(--lime);border-color:var(--green)}.demo button{font-size:0.88rem;padding:.65cqw 1cqw}.demo output{display:block;font-size:1.2rem;min-height:4.2cqw;margin:1cqw 0}.progress{position:absolute;bottom:0;left:0;height:.35cqw;background:var(--green);transition:width .4s}.controls{height:65px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px}.controls span{min-width:70px;text-align:center;font-size:13px}.controls select{max-width:260px;padding:9px;border:1px solid var(--line);border-radius:8px}dialog{border:1px solid var(--line);border-radius:20px;padding:28px;max-width:640px;max-height:85vh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#18352f99}dialog label{display:block;margin:12px 0}dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}dialog p,dialog li{font-size:16px}.notesview main,.notesview .controls{display:none}#presenter{display:none;padding:30px;max-width:1100px;margin:auto}.notesview #presenter{display:block}#presenter h1{font-size:34px;margin:20px 0;letter-spacing:-1px}#presenter p{font-size:21px;line-height:1.65}#presenter .next{font-size:15px;color:var(--muted)}#timer{font-variant-numeric:tabular-nums;font-size:24px}.notesheet{display:none}.hero-art{position:absolute;right:-5cqw;bottom:5cqw;opacity:.08;font-size:19.2rem;font-weight:900;transform:rotate(-14deg);pointer-events:none}.source{font-size:0.88rem;color:var(--muted)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:650px){.controls{gap:4px}.controls button{padding:9px}.controls select{max-width:105px}.controls .label{display:none}}@media print{@page{size:A4 landscape;margin:12mm}body{background:white}main,.controls,#presenter,dialog{display:none!important}.notesheet{display:block}.printpage{break-after:page}.printpage h2{font-size:26px}.printpage p{font-size:16px;line-height:1.65}.printpage:last-child{break-after:auto}}
+
+body{background:#edf0e8}body:not(.audience) main{display:none}body:not(.audience) .controls{display:none}#presenter{display:block;max-width:1320px;padding:36px 5vw 50px}#presenter h1{font-size:2.3rem;line-height:1.15;letter-spacing:-.04em;margin:16px 0 22px;max-width:850px}#presenter p{font-size:17px;line-height:1.6}.desk-header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}.desk-brand{letter-spacing:.16em;font-weight:750;font-size:12px;color:var(--green)}.desk-sub{font-size:13px;color:var(--muted);margin-top:8px}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:650}.primary:hover{background:#104b3b}.desk-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin-top:30px}.notes-card{background:#fffef8;padding:28px 32px;border:1px solid var(--line);border-radius:22px;min-height:350px}.desk-badge{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:700}.speaker-chip{padding:7px 12px;border-radius:99px;background:var(--lime);font-size:14px;font-weight:700}.notes-card ul{margin:28px 0;padding-left:23px;display:grid;gap:18px}.notes-card li{font-size:1.4rem;line-height:1.5;padding-left:6px}.desk-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}.desk-nav span{font-size:14px}.desk-side{display:grid;align-content:start;gap:18px}.panel{background:#ffffffad;padding:22px;border:1px solid var(--line);border-radius:18px}.panel h2{font-size:15px;letter-spacing:0;margin:0 0 18px}.panel select{width:100%;padding:12px;background:white;border:1px solid var(--line);border-radius:9px;font-size:14px}.panel button{margin-top:8px}.panel label{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-top:12px}.panel .micro,#status,.micro{font-size:12px;line-height:1.6;color:var(--muted)}#timer{font-size:36px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}dialog h2{font-size:26px;letter-spacing:-.03em;margin:0 0 15px}dialog input{font-size:16px}.audience #presenter,.audience .controls,.audience dialog{display:none}.audience main{height:100dvh;background:#dfe5dc}.audience .stage{width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;box-shadow:none}.audience .demo button{display:none}.audience .demo output{min-height:5cqw}.stage{isolation:isolate}.slide{z-index:1;background:linear-gradient(120deg,#ffffff77,transparent 60%);transform-style:preserve-3d}.slide>h1,.slide>h2,.slide>.eyebrow,.slide>.grid,.slide>.three,.slide>.route,.slide>p,.slide>.cells,.slide>div:not(.ambient){position:relative;z-index:2}.slide h1{font-size:3.84rem;max-width:73cqw}.slide h2{font-size:2.92rem}.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.ambient i{position:absolute;width:28cqw;height:28cqw;border-radius:50%;filter:blur(1px);opacity:.17;background:radial-gradient(circle at 30% 30%,#fff,#8fbb6c);right:-13cqw;top:-12cqw;animation:drift 17s ease-in-out infinite alternate}.ambient i:nth-child(2){background:radial-gradient(circle,#c6ded1,transparent 70%);left:-17cqw;top:29cqw;width:34cqw;height:34cqw;animation-delay:-7s}.ambient i:nth-child(3){background:none;border:1px solid #6f9478;width:18cqw;height:18cqw;right:2cqw;top:32cqw;border-radius:30%;opacity:.11;animation:geometry 25s linear infinite}.slide .card{box-shadow:0 .9cqw 2cqw -.9cqw #18352f26;transition:transform .3s;animation:card-enter .75s cubic-bezier(.2,.8,.2,1) both}.slide .card:nth-child(2){animation-delay:.13s}.slide .card:nth-child(3){animation-delay:.26s}.slide .tag{animation:card-enter .8s both;animation-delay:.2s}.slide h1,.slide h2{animation:heading .8s cubic-bezier(.16,1,.3,1) both}.slide .lead{animation:card-enter .9s .1s both}.route .arrow{position:relative}.route .arrow::after{content:'';position:absolute;width:.55cqw;height:.55cqw;background:var(--green);border-radius:50%;left:-.7cqw;top:45%;animation:packet 2.8s infinite ease-in-out}.slide pre{position:relative;box-shadow:0 1cqw 2cqw -1cqw #18352f55;overflow:hidden}.code-line{display:block;padding:0 .5cqw;margin:0 -.5cqw;border-radius:.3cqw;animation:code-scan var(--scan-time,8s) linear infinite;animation-delay:var(--line-delay,0s)}.slide .cell{box-shadow:0 .65cqw 0 -.25cqw #a9b8a7;transition:transform .5s,background .5s,border-color .5s}.slide .cell.on{transform:translateY(-.6cqw);box-shadow:0 1.25cqw 0 -.25cqw #83a85d}.hero-art{display:none}.title-orbit{position:absolute!important;z-index:0!important;right:-5cqw;top:16cqw;width:25cqw;height:25cqw;pointer-events:none;opacity:.8;perspective:900px}.orbit-ring{position:absolute;inset:0;border:1px solid #9db79b;border-radius:50%;transform:rotateX(60deg) rotateY(-20deg);animation:orbit-plane 18s linear infinite}.orbit-ring:nth-child(2){inset:2.8cqw;animation-direction:reverse;animation-duration:23s}.orbit-ring::before{content:'';width:2cqw;height:2cqw;border-radius:50%;background:var(--green);position:absolute;left:2cqw;top:2cqw;box-shadow:0 0 3cqw #8cba7144}.orbit-core{position:absolute;inset:8cqw;display:grid;place-items:center;color:var(--green);font-size:3.2rem;background:#e3f2cd;border:1px solid #b4cc96;border-radius:2cqw;box-shadow:1cqw 1cqw 0 #bed2ad;animation:bob 6s ease-in-out infinite}.scene{perspective:950px;position:relative;min-height:20cqw;display:grid;align-items:center}.memory-stack{transform-style:preserve-3d;transform:rotateX(15deg) rotateY(-18deg);display:grid;gap:1cqw;padding:1.5cqw;animation:tilt 8s ease-in-out infinite}.memory-slot{border:1px solid #bfd0ba;background:white;border-radius:1cqw;padding:1.1cqw 1.7cqw;box-shadow:1.1cqw 1.1cqw 0 -.4cqw #c9d6c0;display:flex;justify-content:space-between;align-items:center;animation:bob 6s ease-in-out infinite}.memory-slot:nth-child(2){animation-delay:-2s;background:var(--lime)}.memory-slot:nth-child(3){animation-delay:-4s}.memory-slot small{font-size:0.88rem;display:block;color:var(--muted)}.memory-slot b{font-size:1.76rem}.decision{position:relative;min-height:22cqw;display:grid;place-items:center;align-content:center;gap:2cqw}.decision-node{padding:1.4cqw 2cqw;border:2px solid var(--green);border-radius:1cqw;background:#edf5dd;transform:rotate(-3deg);box-shadow:.5cqw .5cqw 0 #c9d8bb;font-size:1.44rem;font-weight:700;animation:bob 6s ease-in-out infinite}.branches{display:flex;gap:3cqw;position:relative;padding-top:2.5cqw}.branches::before{content:'';position:absolute;left:25%;right:25%;top:0;height:2.5cqw;border:2px dashed #699579;border-bottom:0;border-radius:1cqw 1cqw 0 0}.branch{padding:1.1cqw;border:2px solid var(--line);border-radius:1cqw;text-align:center;font-size:1.12rem;background:white}.branch.true{animation:branch-true 10s infinite}.branch.false{animation:branch-false 10s infinite}.condition-values{font-size:1rem;min-height:1.8cqw;position:relative;text-align:center}.condition-values span{display:block;position:absolute;left:0;right:0;animation:value-first 10s infinite}.condition-values span+span{animation-name:value-second}.loop-visual{height:8.5cqw;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:1cqw}.loop-track{position:absolute;inset:1.5cqw 1cqw;border:2px dashed #a2b994;border-radius:99px;animation:dash-glow 4s infinite}.loop-token{position:absolute;width:1.3cqw;height:1.3cqw;background:var(--green);border-radius:50%;offset-path:inset(1.5cqw 1cqw round 50%);animation:loop-travel 5s linear infinite}.loop-visual b{position:relative;background:var(--paper);padding:.6cqw 1cqw;font-size:0.96rem;z-index:1}.loop-visual em{font-style:normal;color:var(--green)}.array-scene{perspective:1000px;padding:2cqw 0}.array-scene .cells{transform:rotateX(18deg) rotateY(-10deg);transform-style:preserve-3d}.array-scene .cell{animation:array-lift 10s infinite;animation-delay:calc(var(--cell-index)*.5s)}.array-scene .cell:nth-child(2){background:var(--lime);border-color:var(--green)}.change-value{position:relative;display:block;height:3.6cqw}.change-value span{position:absolute;inset:0;animation:array-old 10s infinite}.change-value span+span{animation-name:array-new}.synth-symbol{display:block;font-size:2.8rem;color:var(--green);line-height:1.3;margin-bottom:1cqw;animation:bob 5s ease-in-out infinite}.synth-symbol.spinning{animation:spin 12s linear infinite;width:4cqw;transform-origin:center}.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}.manual-motion .code-line{animation:none}.no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}.no-motion .condition-values span+span,.no-motion .change-value span+span{display:none}.no-motion .branch.true{background:var(--lime)}.demo-status{color:var(--green);font-size:14px!important}.audience .stage:fullscreen{width:100vw}.audience .scene-label{font-size:0.88rem;color:var(--muted);text-align:center}.micro-key{background:#edf1e6;border:1px solid var(--line);padding:2px 5px;border-radius:4px;font-size:11px}details p{font-size:16px!important}.desk-footer{margin-top:25px;color:var(--muted);font-size:12px;line-height:1.6}.slide .foot{z-index:5}.printpage li{font-size:17px;line-height:1.6}.printpage p{font-size:16px}
+@keyframes drift{to{translate:4cqw 7cqw;scale:1.12}}@keyframes geometry{to{rotate:360deg}}@keyframes card-enter{from{opacity:0;transform:translateY(1.8cqw) rotateX(-10deg)}to{opacity:1;transform:none}}@keyframes heading{from{opacity:0;transform:translateY(1.5cqw);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}@keyframes packet{0%{opacity:0;translate:-.4cqw 0}20%{opacity:1}80%{opacity:1}100%{opacity:0;translate:2cqw 0}}@keyframes code-scan{0%,10%{background:#8ab96c44;color:#edffb5}13%,100%{background:transparent;color:inherit}}@keyframes bob{50%{translate:0 -.65cqw}}@keyframes tilt{50%{transform:rotateX(10deg) rotateY(8deg)}}@keyframes orbit-plane{to{transform:rotateX(60deg) rotateY(-20deg) rotateZ(360deg)}}@keyframes branch-true{0%,45%{background:var(--lime);border-color:var(--green);transform:translateY(-.3cqw)}50%,95%{background:white;border-color:var(--line);transform:none}}@keyframes branch-false{0%,45%{background:white;border-color:var(--line);transform:none}50%,95%{background:#f3d4c4;border-color:#aa562d;transform:translateY(-.3cqw)}}@keyframes value-first{0%,45%,100%{opacity:1}50%,95%{opacity:0}}@keyframes value-second{0%,45%,100%{opacity:0}50%,95%{opacity:1}}@keyframes loop-travel{to{offset-distance:100%}}@keyframes dash-glow{50%{border-color:#4b825e}}@keyframes array-lift{0%,10%,85%,100%{transform:none}20%,55%{transform:translateZ(18px) translateY(-.8cqw)}}@keyframes array-old{0%,35%,100%{opacity:1}42%,94%{opacity:0}}@keyframes array-new{0%,35%,100%{opacity:0;translate:0 .5cqw}42%,94%{opacity:1;translate:0 0}}@keyframes spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.condition-values span+span,.change-value span+span{display:none}.branch.true{background:var(--lime)}}@media(max-width:850px){.desk-layout{grid-template-columns:1fr}.desk-side{grid-template-columns:1fr 1fr}.desk-header{align-items:flex-start;flex-wrap:wrap}#presenter{padding:22px}.notes-card{padding:22px}.settings-grid{grid-template-columns:1fr}}@media(max-width:500px){.desk-side{grid-template-columns:1fr}.desk-nav button{flex:1}}@media print{#presenter{display:none!important}.notesheet{display:block}}
+
+/* Zoom natif : aucune mise à l’échelle par JavaScript, aucune interception de Ctrl + molette. */
+.audience main{height:auto;min-height:100dvh;overflow:visible;display:flex;justify-content:center;align-items:center}.audience .stage{width:1280px;max-width:100%;min-height:720px;flex-shrink:0;aspect-ratio:16/9;overflow:hidden}.audience #slidehost{min-height:720px}.audience .slide{height:auto;min-height:720px}.audience .stage:fullscreen{width:1280px;max-width:100%}.audience{overflow:auto}.progress-track{position:absolute;bottom:0;left:0;width:100%;height:5px;background:#18352f12;z-index:8;overflow:hidden}.progress{height:100%;width:0;transition:width .85s cubic-bezier(.16,1,.3,1);overflow:hidden}.progress::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,#e2ffbdcc 50%,transparent 75%);transform:translateX(calc(var(--mouse-x,0)*35%));transition:transform .3s}.memory-stack{animation:none!important;transform:rotateX(calc(15deg - var(--mouse-y,0)*var(--relief-angle,4deg))) rotateY(calc(-18deg + var(--mouse-x,0)*var(--relief-angle,4deg)));transition:transform .55s cubic-bezier(.16,1,.3,1)}.memory-slot{animation:none!important}.ambient i{animation:none!important;transform:translate(calc(var(--mouse-x,0)*12px),calc(var(--mouse-y,0)*10px));transition:transform .6s}.orbit-ring{animation:none!important;transform:rotateX(calc(60deg + var(--mouse-y,0)*5deg)) rotateY(calc(-20deg + var(--mouse-x,0)*8deg));transition:transform .6s}.orbit-core{animation:none!important;transform:translate(calc(var(--mouse-x,0)*10px),calc(var(--mouse-y,0)*8px));transition:transform .6s}.topic-emblem{position:absolute!important;bottom:5.3cqw;right:2cqw;z-index:0!important;width:4cqw;height:4cqw;display:grid;place-items:center;border-radius:1cqw;background:#e4ecd7;color:#387754;font-size:1.7rem;opacity:.8;transform:perspective(700px) rotateX(calc(var(--mouse-y,0)*-10deg)) rotateY(calc(var(--mouse-x,0)*12deg)) translate(calc(var(--mouse-x,0)*10px),calc(var(--mouse-y,0)*8px));transition:transform .5s}.card-fa{display:inline-block!important;color:var(--green);font-size:1.15rem;margin-right:10px;vertical-align:middle}.topic-mini{font-size:1.3rem;margin-right:8px;vertical-align:middle}.loop-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.loop-visual b{font-size:.85rem;background:transparent;padding:0;max-width:85%;text-align:center}.loop-visual{height:90px;min-width:260px;margin-top:5px}.loop-svg path{fill:none;stroke:#85a077;stroke-width:2;stroke-dasharray:5 5}.loop-svg circle{fill:var(--green);stroke:var(--paper);stroke-width:2}.loop-track,.loop-token{display:none}.notes-card #editnotes{margin-top:18px}.notes-card #notestatus{display:block;margin-top:8px}#oral-dialog{width:min(760px,92vw);max-width:760px}#oral-dialog label{font-size:15px;font-weight:600;margin:18px 0 8px}textarea{width:100%;font:16px/1.6 Segoe UI,Arial,sans-serif;padding:14px;border:1px solid var(--line);border-radius:10px;resize:vertical;color:var(--ink);background:#fffef8}textarea:focus-visible{outline:3px solid #b95522;outline-offset:2px}#oral-dialog p{font-size:14px}#mousepad{height:150px;border:1px solid #bfd0b7;border-radius:12px;position:relative;overflow:hidden;outline-offset:3px;background:radial-gradient(ellipse at center,#e0edcc,#f7f9f1)}#mousepad span{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--muted);font-size:12px;pointer-events:none}.pad-cross{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - .5px),#7a9b6c44 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#7a9b6c44 50%,transparent calc(50% + .5px));pointer-events:none}#padpoint{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--green);transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 6px #176d5318}.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483646;opacity:0;transform:translate(-50%,-50%);border-radius:50%}.cursor-dot{width:5px;height:5px;background:var(--green)}.cursor-ring{width:27px;height:27px;border:1.5px solid var(--green);background:#bfe69b18;transition:width .16s,height .16s,background .16s}.cursor-active .cursor-dot,.cursor-active .cursor-ring{opacity:1}.cursor-hover .cursor-ring{width:40px;height:40px;background:#bfe69b40}.no-motion .memory-stack{transform:rotateX(15deg) rotateY(-18deg)}.no-motion .topic-emblem,.no-motion .ambient i,.no-motion .orbit-core{transform:none}.no-motion .orbit-ring{transform:rotateX(60deg) rotateY(-20deg)}.paused .memory-stack,.paused .topic-emblem{transition:none}@media(pointer:fine){.cursor-active,.cursor-active *{cursor:none!important}}@media(max-width:1050px){.audience .stage{aspect-ratio:auto;min-height:100dvh}.audience #slidehost,.audience .slide{min-height:100dvh}.audience .slide{padding:35px 30px 20px}.audience .grid{grid-template-columns:1fr;gap:26px}.audience .three{grid-template-columns:1fr;gap:15px}.audience .route{flex-wrap:wrap;gap:12px}.audience .route .card{min-width:180px}.audience .foot{position:relative;left:auto;right:auto;bottom:auto;margin-top:32px;padding-top:15px;gap:15px;flex-wrap:wrap}.audience .slide h1{font-size:3rem;max-width:none}.audience .slide h2{font-size:2.5rem}.audience .card{padding:20px}.audience pre{padding:22px}.audience .scene{max-width:520px}.audience .memory-slot{padding:15px 20px}.audience .topic-emblem{bottom:45px;right:10px}.audience .loop-visual{max-width:500px}.audience .cells{gap:10px}.audience .cell{padding:14px 6px}.audience .change-value{height:50px}.audience .title-orbit{opacity:.2}.audience .decision{min-height:240px}.audience .branches{padding-top:36px;gap:40px}.audience .branches::before{height:36px}.audience .decision-node,.audience .branch{padding:15px}.audience .condition-values{min-height:26px}.audience .source{line-height:1.5}.audience .scene-label{margin-top:25px}}@media print{.cursor-dot,.cursor-ring{display:none!important}}
+
+/* Sélection et curseur de texte assortis à la présentation. */
+::selection{background:var(--lime);color:var(--ink);text-shadow:none}
+input,textarea,[contenteditable="true"]{caret-color:var(--green)}
+.cursor-text .cursor-dot{width:2px;height:17px;border-radius:2px}
+.cursor-text .cursor-ring{width:18px;height:29px;border-radius:5px;border-color:var(--green);background:#dafa8b25}
+
+/* Mouvement autonome discret + relief de souris : deux effets qui se composent. */
+.audience #slidehost{position:relative;perspective:1800px;transform-style:preserve-3d}
+.audience .slide{animation:none!important;backface-visibility:hidden;transform-origin:left center}
+.slide.slide-outgoing{position:absolute!important;inset:0;pointer-events:none!important;z-index:0!important;will-change:transform,opacity}
+.memory-stack{animation:memory-drift 8s ease-in-out infinite!important}
+.memory-slot{animation:memory-layer 7s ease-in-out infinite!important}
+.memory-slot:nth-child(2){animation-delay:-2.3s!important}.memory-slot:nth-child(3){animation-delay:-4.6s!important}
+.ambient i{animation:ambient-breathe 17s ease-in-out infinite alternate!important}
+.ambient i:nth-child(2){animation-duration:21s!important;animation-delay:-7s!important}.ambient i:nth-child(3){animation-duration:25s!important;animation-delay:-11s!important}
+.orbit-ring{animation:orbit-plane 18s linear infinite!important}.orbit-ring:nth-child(2){animation-direction:reverse!important;animation-duration:23s!important}
+.title-orbit{transform:perspective(900px) rotateX(calc(var(--mouse-y,0)*-4deg)) rotateY(calc(var(--mouse-x,0)*5deg));transition:transform .6s}
+.orbit-core{animation:memory-drift 7s ease-in-out infinite!important}
+.topic-emblem{animation:emblem-breathe 9s ease-in-out infinite!important}
+.demo-readout{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}.demo-readout strong{color:var(--green)}
+.loop-svg .loop-dot{fill:var(--green);stroke:var(--paper);stroke-width:2}
+@keyframes memory-drift{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes memory-layer{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes ambient-breathe{from{translate:0 0;scale:1}to{translate:18px 22px;scale:1.06}}
+@keyframes emblem-breathe{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.no-motion .memory-stack,.no-motion .memory-slot,.no-motion .ambient i,.no-motion .orbit-ring,.no-motion .orbit-core,.no-motion .topic-emblem{animation:none!important}
+@media(prefers-reduced-motion:reduce){.memory-stack,.memory-slot,.ambient i,.orbit-ring,.orbit-core,.topic-emblem{animation:none!important}}
+
+/* Régie de portable : toute la largeur, commandes sur deux colonnes. */
+body:not(.audience) #presenter{width:100%;max-width:none;margin:0;padding:14px 18px 18px}
+.desk-header{gap:16px;padding-bottom:12px}.desk-sub{margin-top:4px}.desk-layout{grid-template-columns:minmax(0,1.05fr) minmax(480px,1fr);gap:16px;margin-top:14px;align-items:start}
+.desk-layout>div{min-width:0}.desk-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}.desk-side .panel{min-width:0;padding:14px;border-radius:14px}.desk-side .panel:nth-child(5){grid-column:1/-1}
+.panel h2{font-size:14px;margin:0 0 10px}.panel button{font-size:13px;padding:8px 10px;margin-top:4px}.panel select{padding:9px;font-size:13px}.panel label{font-size:13px;line-height:1.4;margin-top:8px;gap:7px}.panel .micro{font-size:11px;line-height:1.45;margin:8px 0 0}
+.notes-card{padding:20px 24px;min-height:0;max-height:calc(100dvh - 230px);overflow:auto;border-radius:18px}#presenter h1{font-size:1.9rem;line-height:1.15;margin:12px 0 16px;max-width:none}.notes-card ul{margin:20px 0;padding-left:21px;gap:14px}.notes-card li{font-size:1.2rem;line-height:1.5}.notes-card details{font-size:14px}.notes-card #editnotes{margin-top:14px;padding:9px 12px;font-size:14px}.notes-card #notestatus:empty{display:none}.desk-nav{margin-top:12px;gap:10px}.desk-nav button{font-size:14px;padding:9px 13px}#presenter #nnext{font-size:12px;line-height:1.45;margin:10px 0}.desk-footer{margin-top:12px;font-size:11px;line-height:1.5}#timer{font-size:30px}#mousepad{height:254px}.demo-status{font-size:12px!important;line-height:1.45!important;margin:10px 0!important}.speaker-chip{font-size:13px;padding:6px 11px}
+/* Fonds plus présents ; les textes restent au premier plan. */
+.ambient i{opacity:var(--ambient-opacity,.32);right:-9cqw;top:-8cqw;transform:translate(calc(var(--mouse-x,0)*32px),calc(var(--mouse-y,0)*26px));transition:transform .45s}
+.ambient i:nth-child(2){opacity:var(--ambient-opacity,.32);background:radial-gradient(circle,#a9c9b2,transparent 72%)}
+.ambient i:nth-child(3){opacity:.34;border:2px solid #5b8562;background:none}
+.topic-emblem{opacity:.96;background:#dce9c9;box-shadow:0 5px 18px #18352f12;transform:perspective(700px) rotateX(calc(var(--mouse-y,0)*-10deg)) rotateY(calc(var(--mouse-x,0)*12deg)) translate(calc(var(--mouse-x,0)*18px),calc(var(--mouse-y,0)*14px))}
+@keyframes ambient-breathe{from{translate:-10px -8px;scale:1}to{translate:30px 32px;scale:1.1}}
+@media(min-width:1000px) and (max-height:740px){body:not(.audience) #presenter{padding:10px 14px 12px}.desk-header{padding-bottom:9px}.desk-layout{gap:12px;margin-top:10px}.desk-side{gap:10px}.desk-side .panel{padding:11px}.desk-side .panel>.micro{display:none}.notes-card{padding:18px;max-height:calc(100dvh - 210px)}#presenter h1{font-size:1.7rem}.notes-card li{font-size:1.1rem}.notes-card ul{gap:12px;margin:16px 0}.panel h2{margin-bottom:8px}.panel label{margin-top:6px}.desk-footer{font-size:10px}#mousepad{height:95px}}
+@media(max-width:999px){.desk-layout{grid-template-columns:1fr}.notes-card{max-height:none}.desk-side{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-header{flex-wrap:wrap}}
+@media(max-width:540px){body:not(.audience) #presenter{padding:14px}.desk-side{grid-template-columns:1fr}.desk-side .panel:nth-child(5){grid-column:auto}.notes-card{padding:18px}#presenter h1{font-size:1.6rem}.desk-header .primary{margin-bottom:6px}}
+@media print{body:not(.audience) #presenter{display:none!important}}
+
+/* DIAPOSITIVE 4 UNIQUEMENT — rôles, cartes interactives et relief souris */
+.slide:has(.role4-grid) h2{font-size:2.55rem;margin:1.3cqw 0 1cqw;max-width:90cqw}
+.role4-intro{font-size:1.13rem;line-height:1.4;color:var(--muted);margin-bottom:1.5cqw;max-width:85cqw}
+.role4-intro strong{color:var(--green)}
+.role4-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15cqw;perspective:1100px}
+.role4-card{min-width:0;position:relative;display:flex;flex-direction:column;min-height:18.2cqw;padding:1.4cqw 1.2cqw;border:1px solid #cddcc9;border-radius:1.35cqw;background:linear-gradient(145deg,#ffffff,#f4f9eb);box-shadow:0 .6cqw 1.8cqw #18352f12;transform:perspective(900px) rotateY(calc(var(--mouse-x,0)*5deg)) rotateX(calc(var(--mouse-y,0)*-5deg));transition:transform .25s ease,box-shadow .25s ease,border-color .25s;animation:role4-appear .7s both,role4-float 7s ease-in-out infinite;animation-delay:calc(var(--role4-i,0)*.12s),calc(var(--role4-i,0)*-1.3s)}
+.role4-card:nth-child(1){--role4-i:0}.role4-card:nth-child(2){--role4-i:1}.role4-card:nth-child(3){--role4-i:2}.role4-card:nth-child(4){--role4-i:3}
+.role4-card:hover{transform:perspective(900px) translateY(-9px) rotateY(calc(var(--mouse-x,0)*9deg)) rotateX(calc(var(--mouse-y,0)*-9deg)) scale(1.035);box-shadow:0 1.4cqw 2.8cqw #176d5329;border-color:var(--green);z-index:3}
+.role4-icon{width:3.6cqw;height:3.6cqw;display:grid;place-items:center;background:#e1f1d4;color:var(--green);font-size:1.7rem;border-radius:1cqw;margin-bottom:1.1cqw}
+.role4-num{font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--green);margin-bottom:.55cqw}
+.role4-card strong{font-size:1.16rem;line-height:1.2;letter-spacing:-.02em}
+.role4-card p{font-size:.91rem;line-height:1.4;margin:.65cqw 0 1cqw;color:var(--muted)}
+.role4-card small{margin-top:auto;border-top:1px solid var(--line);padding-top:.7cqw;font-size:.78rem;color:var(--green);font-weight:650}
+.role4-example{display:flex;align-items:center;justify-content:space-between;gap:.8cqw;margin-top:1.5cqw;padding:1.1cqw 1.3cqw;border-radius:1cqw;background:#e6efd9;border:1px solid #cbdcba;font-size:.94rem;animation:role4-appear .8s .5s both}
+.role4-example-label{font-size:.7rem;letter-spacing:.08em;font-weight:800;color:var(--green)}
+.role4-example b{display:block;font-size:.75rem;color:var(--muted)}
+.role4-example i{color:var(--green)}
+@keyframes role4-appear{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes role4-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.no-motion .role4-card,.paused .role4-card{animation:none!important}
+.no-motion .role4-card{transform:none!important}
+@media(prefers-reduced-motion:reduce){.role4-card,.role4-example{animation:none!important;transform:none!important}}
+@media(max-width:1050px){.audience .role4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audience .role4-card{min-height:210px;padding:20px}.audience .role4-icon{width:50px;height:50px}.audience .role4-example{flex-wrap:wrap;padding:16px}.audience .slide:has(.role4-grid) h2{font-size:2.4rem}}
+@media(max-width:580px){.audience .role4-grid{grid-template-columns:1fr}.audience .role4-card{min-height:180px}}
+
+/* Effet interactif de la diapositive 4 étendu à toutes les cartes projetées. */
+.audience .slide .card{
+  position:relative;min-width:0;
+  background:linear-gradient(145deg,#fffefb,#f3f9eb);
+  border-color:#cddcc9;
+  box-shadow:0 .6cqw 1.8cqw #18352f15;
+  transform:perspective(900px) rotateY(calc(var(--mouse-x,0)*5deg)) rotateX(calc(var(--mouse-y,0)*-5deg));
+  transform-style:preserve-3d;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+  animation:role4-appear .7s both,role4-float 7s ease-in-out infinite;
+  animation-delay:calc(var(--card-i,0)*.11s),calc(var(--card-i,0)*-1.3s);
+  will-change:transform;
+}
+.audience .slide .card:hover{
+  transform:perspective(900px) translateY(-9px) rotateY(calc(var(--mouse-x,0)*9deg)) rotateX(calc(var(--mouse-y,0)*-9deg)) scale(1.035);
+  border-color:var(--green);
+  box-shadow:0 1.4cqw 2.8cqw #176d5329;
+  z-index:4;
+}
+.audience .slide .card strong,.audience .slide .card p{position:relative;z-index:1}
+.audience.no-motion .slide .card,.audience .no-motion .slide .card{animation:none!important;transform:none!important;transition:none!important}
+.audience.paused .slide .card{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.audience .slide .card{animation:none!important;transform:none!important;transition:none!important}}
+</style></head><body class="">
+<main aria-label="Écran de projection"><div class="stage" id="stage" tabindex="-1"><div id="slidehost"></div><div class="progress-track" aria-hidden="true"><div class="progress" id="progress" style="width: 0%;"></div></div></div></main>
+<section id="presenter" aria-label="Régie de présentation">
+ <header class="desk-header"><div><div class="desk-brand">ALGORITHMIQUE / RÉGIE</div><div class="desk-sub">Vos notes et vos commandes restent ici.</div></div><div><button class="primary" id="project">Ouvrir l’écran de projection ↗</button> <button id="settings">Paramètres</button><div id="status" role="status">Projection fermée · ouvrez-la puis déplacez-la sur le vidéoprojecteur.</div></div></header>
+ <div class="desk-layout"><div><article class="notes-card"><div class="desk-badge" id="nmeta">DIAPOSITIVE 22 / 22 · REPÈRE 1 MIN 40 S</div><h1 id="ntitle">Une bonne solution commence par une logique claire.</h1><span class="speaker-chip" id="speakername">Karim Oulmoaalam</span><div id="ntext"><ul><li>Retenir : données → actions organisées → résultat vérifié.</li><li>Tester la logique avant et après la traduction en code.</li><li>Conclure sur une logique claire et remercier pour l’attention.</li></ul></div><details><summary>Voir le texte oral complet</summary><p id="longnotes">Pour conclure, un algorithme transforme des données d’entrée en résultats grâce à des étapes précises. Les séquences, les conditions et les boucles permettent d’organiser ces étapes. Avant de coder, nous pouvons vérifier la logique à la main avec quelques exemples, puis tester le programme après sa traduction. Une solution claire repose sur des données identifiées, des actions bien organisées et un résultat vérifié. Merci pour votre attention.</p></details><button id="editnotes"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Modifier le texte oral</button><span class="micro" id="notestatus" role="status"></span></article><nav class="desk-nav" aria-label="Navigation"><button id="prev">← Précédente</button><span id="count" aria-live="polite">22 / 22</span><button id="next" class="primary" disabled="">Suivante →</button></nav><p id="nnext" class="micro">Fin de la présentation</p><div class="desk-footer"><span class="micro-key">← →</span> Diapositives · <span class="micro-key">Espace</span> Suivante · <span class="micro-key">P</span> Ouvrir la projection · <span class="micro-key">A</span> Pause des animations<br>Sur l’écran de projection : double-clic ou <span class="micro-key">F</span> pour le plein écran. Les réglages et les notes ne sont jamais projetés.</div></div>
+ <aside class="desk-side"><section class="panel"><h2>Aller à une diapositive</h2><select id="jump" aria-label="Choisir une diapositive"><option value="0">1 · Rôle et structures des algorithmes dans l’informatique</option><option value="1">2 · Une logique, quatre voix</option><option value="2">3 · Un algorithme, c’est un chemin précis</option><option value="3">4 · Quel est le rôle des algorithmes en informatique ?</option><option value="4">5 · Avant le code, poser le problème</option><option value="5">6 · Le squelette d’un algorithme</option><option value="6">7 · Une variable : un nom, un type, une valeur</option><option value="7">8 · Lire, calculer, mémoriser, afficher</option><option value="8">9 · Une condition ouvre deux chemins</option><option value="9">10 · Vérifier aussi la frontière</option><option value="10">11 · Plusieurs valeurs, plusieurs actions</option><option value="11">12 · Pourquoi écrire cinq fois la même action ?</option><option value="12">13 · Pour : le nombre de répétitions est connu</option><option value="13">14 · Tant que : tester avant d’agir</option><option value="14">15 · Répéter : agir avant de tester</option><option value="15">16 · Trois formes, une question de départ</option><option value="16">17 · Le piège : une condition qui ne change jamais</option><option value="17">18 · Un tableau : plusieurs valeurs, un seul nom</option><option value="18">19 · L’algorithme décrit, le langage exprime</option><option value="19">20 · Trois structures pour organiser l’exécution</option><option value="20">21 · À chaque situation, sa structure</option><option value="21">22 · Une bonne solution commence par une logique claire.</option></select><p class="micro">Parcours prévu : environ 25 minutes.</p></section><section class="panel"><h2>Temps de présentation</h2><div id="timer">00:00</div><button id="clock">Démarrer</button> <button id="resetclock">Réinitialiser</button></section><section class="panel"><h2>Animation &amp; démonstration</h2><button id="pausemotion" aria-pressed="false">Mettre les animations en pause</button><label><input type="checkbox" id="motionoff"> Réduire tous les mouvements</label><div id="democontrols" hidden=""><p class="demo-status" id="demostatus" aria-live="polite">Afficher 1 ; compteur ← 2</p><button id="stepdemo">Étape suivante</button> <button id="resetdemo">Recommencer</button><label><input type="checkbox" id="autodemo" checked=""> Lecture automatique des boucles</label></div><p class="micro">Les animations expliquent la circulation des données et le déroulement des instructions.</p></section><section class="panel"><h2><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> Pilotage de la souris</h2><div id="mousepad" tabindex="0" role="group" aria-label="Zone de pilotage du relief. Déplacez la souris ou utilisez les flèches après avoir sélectionné cette zone."><div class="pad-cross"></div><div id="padpoint" style="left: 50%; top: 50%;"></div><span>Déplacez la souris ici</span></div><p class="micro">Cette zone pilote le relief sur l’autre écran. Les flèches fonctionnent aussi lorsque la zone est sélectionnée.</p></section><section class="panel"><h2>Support de l’équipe</h2><button id="printnotes"><i class="fa-solid fa-print" aria-hidden="true"></i> Imprimer les notes courtes</button><button id="exporthtml"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Exporter le HTML modifié</button><p class="micro">Le texte oral complet reste disponible sous chaque fiche.</p></section></aside></div>
+</section>
+<dialog id="config"><h2>Personnaliser la présentation</h2><form id="configform"><div class="settings-grid"><label>Intervenant 1 · introduction et boucles<input id="name1" maxlength="60"></label><label>Intervenant 2 · construction<input id="name2" maxlength="60"></label><label>Intervenante 3 · conditions<input id="name3" maxlength="60"></label><label>Intervenant 4 · synthèse<input id="name4" maxlength="60"></label></div><label>Groupe<input id="group" maxlength="100" placeholder="[Nom du groupe]"></label><label>École / établissement<input id="school" maxlength="120" placeholder="[Nom de l’école]"></label><label>Formateur / formatrice<input id="teacher" maxlength="100" placeholder="[Nom du formateur]"></label><button type="submit" class="primary">Enregistrer et appliquer</button> <button type="button" id="close">Fermer</button><label><input type="checkbox" id="customcursor"> Curseur personnalisé</label><label><input type="checkbox" id="mouserelief"> Relief piloté par la souris</label><p class="micro">Les noms sont remplacés sur les diapositives, dans le plan et dans les notes. Les valeurs par défaut sont Mohammed, Anas, Khadija et Karim.</p></form><p>Ouvrez la projection, déplacez sa fenêtre vers le deuxième écran, puis double-cliquez sur une zone vide de la diapositive pour activer le plein écran. Gardez cette régie sur votre écran personnel.</p><p class="micro">Base : OFPPT, Culture et techniques avancées du numérique, pages 6 à 14. Illustrations pédagogiques originales. Connexion nécessaire au chargement des icônes Font Awesome. Les réglages sont conservés si le stockage du navigateur est disponible.</p></dialog><div class="notesheet" id="print"><section class="printpage"><h2>1. Rôle et structures des algorithmes dans l’informatique</h2><p><strong>Mohammed Rahali</strong> · Repère : 40 secondes</p><ul><li>Présenter le sujet : comprendre la logique avant le code.</li><li>Même classe de développeurs, niveaux différents en algorithmique.</li><li>Objectif : savoir expliquer et suivre une solution.</li></ul></section><section class="printpage"><h2>2. Une logique, quatre voix</h2><p><strong>Mohammed Rahali</strong> · Repère : 35 secondes</p><ul><li>Introduction → construction → conditions → boucles → synthèse.</li><li>Annoncer le retour de Mohammed Rahali pour les boucles.</li><li>Fil conducteur : vérifier que chaque étape produit le résultat attendu.</li></ul></section><section class="printpage"><h2>3. Un algorithme, c’est un chemin précis</h2><p><strong>Mohammed Rahali</strong> · Repère : 65 secondes</p><ul><li>Suite ordonnée, précise et finie pour résoudre un problème.</li><li>L’ordre compte : connaître les notes avant de calculer.</li><li>Le pseudo-code permet de raisonner avant de choisir un langage.</li></ul></section><section class="printpage"><h2>4. Quel est le rôle des algorithmes en informatique ?</h2><p><strong>Mohammed Rahali</strong> · Repère : 65 secondes</p><ul><li>Entrées : 12 et 16, de même coefficient.</li><li>Traitement : additionner puis diviser par deux → 14.</li><li>L’algorithme décrit comment obtenir le résultat. Passer à Anas Nouiri.</li></ul></section><section class="printpage"><h2>5. Avant le code, poser le problème</h2><p><strong>Anas Nouiri</strong> · Repère : 60 secondes</p><ul><li>Identifier les entrées, les sorties et le traitement.</li><li>Hypothèse : notes valides entre 0 et 20, coefficients égaux.</li><li>Tester avec un résultat connu : 12 et 16 donnent 14.</li></ul></section><section class="printpage"><h2>6. Le squelette d’un algorithme</h2><p><strong>Anas Nouiri</strong> · Repère : 65 secondes</p><ul><li>En-tête : le nom. Déclarations : les données utilisées.</li><li>Entre Début et Fin, suivre les instructions dans l’ordre.</li><li>Saisir reçoit ; ← mémorise ; Afficher restitue.</li></ul></section><section class="printpage"><h2>7. Une variable : un nom, un type, une valeur</h2><p><strong>Anas Nouiri</strong> · Repère : 65 secondes</p><ul><li>Une variable possède un nom, un type et une valeur.</li><li>Comparer entier, réel, booléen, caractère et chaîne.</li><li>Sa valeur peut évoluer pendant l’exécution.</li></ul></section><section class="printpage"><h2>8. Lire, calculer, mémoriser, afficher</h2><p><strong>Anas Nouiri</strong> · Repère : 60 secondes</p><ul><li>Si compteur vaut 4, calculer d’abord 4 + 1.</li><li>L’affectation ← remplace ensuite la valeur par 5.</li><li>Ce n’est pas une égalité mathématique. Passer à Khadija El Amoury.</li></ul></section><section class="printpage"><h2>9. Une condition ouvre deux chemins</h2><p><strong>Khadija El Amoury</strong> · Repère : 70 secondes</p><ul><li>Une condition donne Vrai ou Faux.</li><li>14 ≥ 10 : Admis ; 8 ≥ 10 est faux : Non admis.</li><li>Une seule branche exécutée. Règle simplifiée pour l’exemple.</li></ul></section><section class="printpage"><h2>10. Vérifier aussi la frontière</h2><p><strong>Khadija El Amoury</strong> · Repère : 55 secondes</p><ul><li>Tester en dessous, à la frontière et au-dessus du seuil.</li><li>10 satisfait ≥ 10, mais pas &gt; 10.</li><li>Sans Sinon, on continue après Fin Si si le test est faux.</li></ul></section><section class="printpage"><h2>11. Plusieurs valeurs, plusieurs actions</h2><p><strong>Khadija El Amoury</strong> · Repère : 65 secondes</p><ul><li>Selon compare une valeur à plusieurs cas précis.</li><li>2 → Consulter ; 9 → Choix invalide via Défaut.</li><li>Un seul cas exécuté ici. Passer à Mohammed Rahali.</li></ul></section><section class="printpage"><h2>12. Pourquoi écrire cinq fois la même action ?</h2><p><strong>Mohammed Rahali</strong> · Repère : 50 secondes</p><ul><li>Écrire l’action une seule fois, définir sa répétition.</li><li>Un passage dans le bloc s’appelle une itération.</li><li>Observer la variable, le moment du test et l’arrêt.</li></ul></section><section class="printpage"><h2>13. Pour : le nombre de répétitions est connu</h2><p><strong>Mohammed Rahali</strong> · Repère : 90 secondes</p><ul><li>Pour : cinq passages connus, bornes 1 et 5 incluses.</li><li>Suivre i : 1 → 2 → 3 → 4 → 5, puis arrêt.</li><li>De 2 à 5 : quatre passages, car les deux bornes sont incluses.</li></ul></section><section class="printpage"><h2>14. Tant que : tester avant d’agir</h2><p><strong>Mohammed Rahali</strong> · Repère : 100 secondes</p><ul><li>Tant que teste avant le bloc ; zéro passage est possible.</li><li>Afficher 1, 2, 3 ; mettre le compteur à jour à chaque passage.</li><li>À 4, le test ≤ 3 est faux : arrêt.</li></ul></section><section class="printpage"><h2>15. Répéter : agir avant de tester</h2><p><strong>Mohammed Rahali</strong> · Repère : 105 secondes</p><ul><li>Répéter… Tant que agit avant le test : au moins un passage.</li><li>Après l’affichage de 3, compteur devient 4 : arrêt.</li><li>Jusqu’à inverse la condition : ici, Jusqu’à compteur &gt; 3.</li></ul></section><section class="printpage"><h2>16. Trois formes, une question de départ</h2><p><strong>Mohammed Rahali</strong> · Repère : 60 secondes</p><ul><li>Pour : nombre connu. Tant que : tester avant de commencer.</li><li>Répéter… Tant que : agir au moins une fois.</li><li>Toujours expliquer ce qui permet l’arrêt.</li></ul></section><section class="printpage"><h2>17. Le piège : une condition qui ne change jamais</h2><p><strong>Mohammed Rahali</strong> · Repère : 60 secondes</p><ul><li>Sans mise à jour, compteur reste à 1 : boucle infinie.</li><li>Corriger avec compteur ← compteur + 1 dans le bloc.</li><li>La mise à jour doit aller vers l’arrêt. Passer à Karim Oulmoaalam.</li></ul></section><section class="printpage"><h2>18. Un tableau : plusieurs valeurs, un seul nom</h2><p><strong>Karim Oulmoaalam</strong> · Repère : 70 secondes</p><ul><li>Un tableau regroupe plusieurs valeurs du même type.</li><li>Indices de 1 à 5 ici : notes[2] vaut 16, puis reçoit 18.</li><li>Certains langages commencent à 0. Rester sur une dimension.</li></ul></section><section class="printpage"><h2>19. L’algorithme décrit, le langage exprime</h2><p><strong>Karim Oulmoaalam</strong> · Repère : 65 secondes</p><ul><li>L’algorithme donne la méthode ; le langage donne une syntaxe.</li><li>Même calcul en pseudo-code et en Python.</li><li>input lit, float convertit, print affiche ; saisie valide supposée.</li></ul></section><section class="printpage"><h2>20. Trois structures pour organiser l’exécution</h2><p><strong>Karim Oulmoaalam</strong> · Repère : 50 secondes</p><ul><li>Séquence : ordonner. Condition : choisir. Boucle : répéter.</li><li>Variables et tableaux conservent les données.</li><li>Ces structures peuvent se combiner dans une même solution.</li></ul></section><section class="printpage"><h2>21. À chaque situation, sa structure</h2><p><strong>Karim Oulmoaalam</strong> · Repère : 75 secondes</p><ul><li>Afficher de 1 à 10 : Pour, car les dix passages sont connus.</li><li>Vérifier la moyenne : Si / Sinon pour choisir selon le seuil.</li><li>Valider une saisie : Répéter… Tant que la valeur est invalide.</li></ul></section><section class="printpage"><h2>22. Une bonne solution commence par une logique claire.</h2><p><strong>Karim Oulmoaalam</strong> · Repère : 100 secondes</p><ul><li>Retenir : données → actions organisées → résultat vérifié.</li><li>Tester la logique avant et après la traduction en code.</li><li>Conclure sur une logique claire et remercier pour l’attention.</li></ul></section></div>
+<dialog id="oral-dialog"><h2>Modifier le texte oral</h2><p>Seules les notes changent. Le contenu projeté reste identique.</p><form id="oralform"><label for="shortedit">Repères courts · un repère par ligne</label><textarea id="shortedit" rows="5" maxlength="6000"></textarea><label for="longedit">Texte oral complet</label><textarea id="longedit" rows="9" maxlength="16000"></textarea><p><button type="submit" class="primary">Enregistrer les notes</button> <button type="button" id="resetoral">Valeurs par défaut</button> <button type="button" id="closeoral">Annuler</button></p></form><p>Pour transmettre les modifications à l’équipe, utilisez « Exporter le HTML modifié ».</p></dialog><script type="application/json" id="user-overrides">{"identity":{"group":"DEV OWFS 202","school":"ISTA Hay Salam","teacher":"Maimoun Chtibi","name1":"Mohammed Rahali","name2":"Anass Nouiri","name3":"Khadija El Amoury","name4":"Karim Oulmoaalam"},"notes":{},"behavior":{"customCursor":true,"mouseRelief":true}}</script><script>
+'use strict';
+
+// ============================================================
+// WEB_DEFAULTS : point unique à modifier pour les valeurs initiales.
+// identity = équipe ; appearance = couleurs ; behavior = options ;
+// slides = titres, contenu HTML, texte oral, repères et icônes.
+// Les réglages enregistrés dans la régie ont priorité sur ces valeurs.
+// ============================================================
+const WEB_DEFAULTS = {
+  "identity": {
+    "group": "DEV OWFS 202",
+    "school": "ISTA Hay Salam",
+    "teacher": "Maimoun Chtibi",
+    "name1": "Mohammed Rahali",
+    "name2": "Anass Nouiri",
+    "name3": "Khadija El-amoury ",
+    "name4": "Karim Oulmoaalam "
+  },
+  "appearance": {
+    "ink": "#18352f",
+    "green": "#176d53",
+    "lime": "#dafa8b",
+    "paper": "#f5f5ee",
+    "muted": "#53685f",
+    "line": "#d7dfd3",
+    "ambient-opacity": 0.32
+  },
+  "behavior": {
+    "customCursor": true,
+    "mouseRelief": true,
+    "autoDemo": true,
+    "motionOff": false,
+    "demoIntervalMs": 1800,
+    "demoEndPauseMs": 1800,
+    "reliefDegrees": 6,
+    "transitionMs": 1100,
+    "transitionFadeMs": 900,
+    "fontAwesomeUrl": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  },
+  "slides": [
+    {
+      "who": "Mohammed",
+      "section": "Ouverture",
+      "title": "Rôle et structures<br>des algorithmes<br><span class=\"accent\">dans l’informatique</span>",
+      "body": "<p class=\"lead\">Du problème à une solution, une étape à la fois.</p><div><span class=\"tag\">Mohammed</span><span class=\"tag\">Anas</span><span class=\"tag\">Khadija</span><span class=\"tag\">Karim</span></div><p class=\"source institution\"></p><div class=\"hero-art\">{ → }</div>",
+      "notes": "Bonjour à toutes et à tous. Nous allons parler du rôle et des structures des algorithmes dans l’informatique. Nous sommes tous développeurs, mais nous n’avons pas tous la même aisance en algorithmique. Nous allons donc avancer à partir d’exemples simples, puis suivre leur exécution. Notre objectif est de comprendre comment organiser une solution avant de l’écrire dans un langage de programmation.",
+      "seconds": 40,
+      "source": "6–14",
+      "cues": [
+        "Présenter le sujet : comprendre la logique avant le code.",
+        "Même classe de développeurs, niveaux différents en algorithmique.",
+        "Objectif : savoir expliquer et suivre une solution."
+      ],
+      "icon": "fa-diagram-project"
+    },
+    {
+      "who": "Mohammed",
+      "section": "Le parcours",
+      "title": "Une logique, quatre voix",
+      "body": "<div class=\"route\"><div class=\"card\"><strong>01 · Mohammed</strong><p>Comprendre le rôle d’un algorithme</p></div><div class=\"card\"><strong>02 · Anas</strong><p>Construire et manipuler les données</p></div><div class=\"card\"><strong>03 · Khadija</strong><p>Prendre une décision</p></div></div><div class=\"route\"><div class=\"card\"><strong>04 · Mohammed</strong><p>Répéter avec les boucles</p></div><div class=\"card\"><strong>05 · Karim</strong><p>Organiser, traduire et résumer</p></div></div>",
+      "notes": "Voici notre parcours. Je commence par la définition et le rôle des algorithmes. Anas explique ensuite la construction, les variables et les instructions. Khadija présente les conditions et les choix multiples. Je reviens pour les boucles avec des démonstrations. Karim termine avec les tableaux, la différence entre algorithme et langage, puis la synthèse. Nous vérifierons à chaque étape que le résultat correspond à ce qui est attendu.",
+      "seconds": 35,
+      "source": "",
+      "cues": [
+        "Introduction → construction → conditions → boucles → synthèse.",
+        "Annoncer le retour de Mohammed pour les boucles.",
+        "Fil conducteur : vérifier que chaque étape produit le résultat attendu."
+      ],
+      "icon": "fa-route"
+    },
+    {
+      "who": "Mohammed",
+      "section": "01 · Comprendre",
+      "title": "Un algorithme, c’est un chemin précis",
+      "body": "<p class=\"lead\">Une suite <strong>ordonnée et finie</strong> d’instructions pour résoudre un problème.</p><div class=\"three\"><div class=\"card\"><strong>Précis</strong><p>Chaque instruction indique quoi faire.</p></div><div class=\"card\"><strong>Ordonné</strong><p>Les étapes s’enchaînent dans un ordre utile.</p></div><div class=\"card\"><strong>Fini</strong><p>La résolution doit aboutir et s’arrêter.</p></div></div>",
+      "notes": "Un algorithme décrit comment résoudre un problème étape par étape. Ordonné signifie que l’ordre des actions compte. Précis signifie qu’une instruction ne doit pas laisser l’exécutant deviner. Fini signifie que la résolution doit se terminer pour les entrées prévues. Par exemple, pour calculer une moyenne, nous devons connaître les notes avant de les additionner. Dire seulement « calcule le résultat » est insuffisant : il faut décrire le calcul. Un algorithme peut être écrit en langage naturel ou en pseudo-code, avant même de choisir un langage informatique.",
+      "seconds": 65,
+      "source": "6",
+      "cues": [
+        "Suite ordonnée, précise et finie pour résoudre un problème.",
+        "L’ordre compte : connaître les notes avant de calculer.",
+        "Le pseudo-code permet de raisonner avant de choisir un langage."
+      ],
+      "icon": "fa-list-ol"
+    },
+    {
+      "who": "Mohammed",
+      "section": "01 · Comprendre",
+      "title": "Quel est le rôle des algorithmes en informatique ?",
+      "body": "<div class=\"role4-intro\">Un algorithme définit la logique qui permet à un programme de <strong>résoudre un problème</strong> et de produire un résultat.</div><div class=\"role4-grid\"><div class=\"role4-card\"><span class=\"role4-icon\"><i class=\"fa-solid fa-list-check\"></i></span><span class=\"role4-num\">01 / ORGANISER</span><strong>Structurer une solution</strong><p>Décomposer un problème en étapes claires et ordonnées.</p><small>Ex. calculer une moyenne</small></div><div class=\"role4-card\"><span class=\"role4-icon\"><i class=\"fa-solid fa-arrows-rotate\"></i></span><span class=\"role4-num\">02 / AUTOMATISER</span><strong>Répéter des traitements</strong><p>Faire exécuter des tâches au programme sans les refaire à la main.</p><small>Ex. moyennes de 100 étudiants</small></div><div class=\"role4-card\"><span class=\"role4-icon\"><i class=\"fa-solid fa-code-branch\"></i></span><span class=\"role4-num\">03 / DÉCIDER</span><strong>Choisir une action</strong><p>Appliquer des règles selon les données et les conditions.</p><small>Ex. moyenne ≥ 10 → admis</small></div><div class=\"role4-card\"><span class=\"role4-icon\"><i class=\"fa-solid fa-code\"></i></span><span class=\"role4-num\">04 / PROGRAMMER</span><strong>Définir la logique du code</strong><p>Décrire le traitement avant de l’écrire dans un langage.</p><small>Ex. pseudo-code → Python</small></div></div><div class=\"role4-example\"><span class=\"role4-example-label\">EXEMPLE · MOYENNE</span><span><b>Entrées</b> 12 et 16</span><i class=\"fa-solid fa-arrow-right\"></i><span><b>Traitement</b> (12 + 16) ÷ 2</span><i class=\"fa-solid fa-arrow-right\"></i><span><b>Sortie</b> 14</span></div>",
+      "notes": "Maintenant que nous savons ce qu'est un algorithme, à quoi sert-il en informatique ? Premièrement, il organise la résolution d'un problème : on définit les étapes avant de programmer. Deuxièmement, il permet d'automatiser les traitements. Par exemple, une application peut calculer les moyennes de 100 étudiants sans refaire chaque calcul manuellement. Troisièmement, il permet de prendre des décisions selon des conditions : si une moyenne est supérieure ou égale à 10, afficher « Admis », sinon « Non admis », dans cet exemple simplifié. Quatrièmement, il définit la logique que l'on pourra ensuite traduire en Python, Java ou un autre langage. Voyons rapidement son fonctionnement avec deux notes de même coefficient : 12 et 16 sont les entrées, le traitement est (12 + 16) divisé par deux, et la sortie est 14. Ainsi, les algorithmes servent à organiser, automatiser, décider et préparer la programmation. Je laisse maintenant Anas nous montrer comment construire un algorithme étape par étape.",
+      "seconds": 100,
+      "source": "6, 9",
+      "cues": [
+        "Organiser : décomposer un problème en étapes logiques.",
+        "Automatiser : exécuter les traitements ; décider : choisir selon une condition.",
+        "Définir la logique avant le code ; exemple : 12 et 16 → moyenne 14.",
+        "Transition : Anas explique la construction d'un algorithme."
+      ],
+      "icon": "fa-gears"
+    },
+    {
+      "who": "Anas",
+      "section": "02 · Construire",
+      "title": "Avant le code, poser le problème",
+      "body": "<div class=\"three\"><div class=\"card\"><div class=\"number\">1</div><strong>Qu’a-t-on ?</strong><p>Deux notes réelles, entre 0 et 20.</p></div><div class=\"card\"><div class=\"number\">2</div><strong>Que veut-on ?</strong><p>Une moyenne réelle.</p></div><div class=\"card\"><div class=\"number\">3</div><strong>Comment ?</strong><p>Additionner, puis diviser par 2.</p></div></div><p class=\"source\">Hypothèse de l’exemple : notes valides, coefficients égaux.</p>",
+      "notes": "Avant d’écrire les instructions, je clarifie le problème. Quelles sont les données disponibles ? Quel résultat attend-on ? Quel traitement relie les deux ? Ici, nous supposons que les notes sont valides et ont le même coefficient. Cette hypothèse est importante : si les coefficients changent, le calcul change aussi. Nous pourrions prévoir une vérification des notes, mais nous gardons pour l’instant le cas simple. Après la construction, nous testons avec un résultat connu : 12 et 16 doivent donner 14. Tester une valeur connue aide à vérifier le raisonnement.",
+      "seconds": 60,
+      "source": "9",
+      "cues": [
+        "Identifier les entrées, les sorties et le traitement.",
+        "Hypothèse : notes valides entre 0 et 20, coefficients égaux.",
+        "Tester avec un résultat connu : 12 et 16 donnent 14."
+      ],
+      "icon": "fa-compass-drafting"
+    },
+    {
+      "who": "Anas",
+      "section": "02 · Construire",
+      "title": "Le squelette d’un algorithme",
+      "body": "<div class=\"grid\"><pre>Algorithme MoyenneDeuxNotes\nVariables a, b, moyenne : Réel\nDébut\n  Saisir(a)\n  Saisir(b)\n  moyenne ← (a + b) / 2\n  Afficher(moyenne)\nFin</pre><div><h3>Un nom, des données, des actions</h3><p>Déclarer ce qui sera utilisé.</p><p>Exécuter les instructions dans l’ordre.</p><span class=\"tag\">Pseudo-code pédagogique</span></div></div>",
+      "notes": "L’en-tête donne un nom à notre algorithme. La déclaration indique les variables et leurs types. Entre Début et Fin, les instructions décrivent le traitement. Saisir reçoit une valeur de l’utilisateur. La flèche place le résultat du calcul dans la variable moyenne. Afficher communique le résultat. L’exécution se fait ici ligne après ligne. Le pseudo-code sert à rendre la logique lisible ; sa notation peut varier selon le cours. Nous gardons une notation cohérente tout au long de cette présentation.",
+      "seconds": 65,
+      "source": "10–11",
+      "cues": [
+        "En-tête : le nom. Déclarations : les données utilisées.",
+        "Entre Début et Fin, suivre les instructions dans l’ordre.",
+        "Saisir reçoit ; ← mémorise ; Afficher restitue."
+      ],
+      "icon": "fa-file-code"
+    },
+    {
+      "who": "Anas",
+      "section": "02 · Les données",
+      "title": "Une variable : un nom, un type, une valeur",
+      "body": "<div class=\"grid\"><div class=\"scene\"><div class=\"memory-stack\"><div class=\"memory-slot\"><div><small>Nom</small><b>moyenne</b></div><span class=\"tag\">variable</span></div><div class=\"memory-slot\"><div><small>Valeur mémorisée</small><b>14</b></div><span>←</span></div><div class=\"memory-slot\"><div><small>Type</small><b>Réel</b></div><span>1,5 · 14 · 18,25</span></div></div></div><div><p><strong>Entier</strong> : 3</p><p><strong>Réel</strong> : 14,5</p><p><strong>Booléen</strong> : Vrai / Faux</p><p><strong>Caractère</strong> : 'A'</p><p><strong>Chaîne</strong> : \"Bonjour\"</p></div></div>",
+      "notes": "Une variable permet de mémoriser une information pendant l’exécution. On peut l’imaginer comme une case portant une étiquette. Son nom permet de la retrouver, son type précise la nature des valeurs prévues et sa valeur peut évoluer. Une moyenne est un réel, car elle peut avoir une partie décimale. Un nombre d’étudiants est plutôt un entier. Un booléen représente vrai ou faux et sera utile pour les conditions. Un caractère contient un seul caractère, tandis qu’une chaîne représente un texte. Le nom doit aider à comprendre le rôle de la donnée.",
+      "seconds": 65,
+      "source": "10–11",
+      "cues": [
+        "Une variable possède un nom, un type et une valeur.",
+        "Comparer entier, réel, booléen, caractère et chaîne.",
+        "Sa valeur peut évoluer pendant l’exécution."
+      ],
+      "icon": "fa-database"
+    },
+    {
+      "who": "Anas",
+      "section": "02 · Les instructions",
+      "title": "Lire, calculer, mémoriser, afficher",
+      "body": "<div class=\"grid\"><pre>Saisir(compteur)\ncompteur ← compteur + 1\nAfficher(compteur)</pre><div><div class=\"route\"><div class=\"card\"><strong>Avant</strong><p>compteur = 4</p></div><span class=\"arrow\">→</span><div class=\"card\"><strong>Après</strong><p>compteur = 5</p></div></div><p>La flèche <strong>←</strong> signifie « reçoit ».</p><p>Le calcul utilise d’abord la valeur actuelle.</p></div></div>",
+      "notes": "Supposons que l’utilisateur saisisse 4. La variable compteur contient maintenant 4. Pour l’instruction compteur reçoit compteur plus 1, on calcule d’abord la partie droite avec la valeur actuelle : 4 plus 1 donne 5. Ensuite, on remplace l’ancienne valeur par 5. Enfin, on affiche 5. La flèche représente donc une affectation, pas une égalité mathématique. Ce mécanisme sera essentiel pour faire évoluer une boucle. Nous avons maintenant des données et des actions ; Khadija va nous montrer comment choisir les actions à exécuter.",
+      "seconds": 60,
+      "source": "9–11",
+      "cues": [
+        "Si compteur vaut 4, calculer d’abord 4 + 1.",
+        "L’affectation ← remplace ensuite la valeur par 5.",
+        "Ce n’est pas une égalité mathématique. Passer à Khadija."
+      ],
+      "icon": "fa-arrow-right-arrow-left"
+    },
+    {
+      "who": "Khadija",
+      "section": "03 · Décider",
+      "title": "Une condition ouvre deux chemins",
+      "body": "<div class=\"grid\"><pre>Si moyenne ≥ 10 Alors\n  Afficher(\"Admis\")\nSinon\n  Afficher(\"Non admis\")\nFin Si</pre><div><div class=\"condition-values\"><span>Exemple : moyenne = 14 → Vrai</span><span>Exemple : moyenne = 8 → Faux</span></div><div class=\"decision\"><div class=\"decision-node\">moyenne ≥ 10 ?</div><div class=\"branches\"><div class=\"branch true\">Vrai<br><strong>Admis</strong></div><div class=\"branch false\">Faux<br><strong>Non admis</strong></div></div></div><p class=\"scene-label\">Deux exemples alternés · une branche à la fois</p></div></div>",
+      "notes": "Une condition est une expression dont le résultat est vrai ou faux. Dans cet exemple simplifié, on demande si la moyenne est supérieure ou égale à 10. Si c’est vrai, on affiche Admis ; sinon, on affiche Non admis. Les deux messages ne sont pas exécutés ensemble : une seule branche est choisie. Il s’agit d’une règle pédagogique pour l’exemple, pas d’une description complète des règles de validation de notre établissement. Avec une moyenne de 14, nous suivons la branche vraie ; avec 8, la branche fausse.",
+      "seconds": 70,
+      "source": "12",
+      "cues": [
+        "Une condition donne Vrai ou Faux.",
+        "14 ≥ 10 : Admis ; 8 ≥ 10 est faux : Non admis.",
+        "Une seule branche exécutée. Règle simplifiée pour l’exemple."
+      ],
+      "icon": "fa-code-branch"
+    },
+    {
+      "who": "Khadija",
+      "section": "03 · Décider",
+      "title": "Vérifier aussi la frontière",
+      "body": "<div class=\"three\"><div class=\"card\"><strong>9,99</strong><p>Condition fausse → Non admis</p></div><div class=\"card\"><strong>10</strong><p>Condition vraie → Admis</p></div><div class=\"card\"><strong>14</strong><p>Condition vraie → Admis</p></div></div><p class=\"lead\"><code>≥ 10</code> et <code>&gt; 10</code> ne donnent pas toujours le même résultat.</p><p>Sans <code>Sinon</code> : si la condition est fausse, on poursuit après <code>Fin Si</code>.</p>",
+      "notes": "Le cas intéressant est exactement 10. Avec supérieur ou égal à 10, la valeur 10 est acceptée. Avec strictement supérieur à 10, elle ne l’est pas. Il faut donc traduire précisément la règle du problème. Pour tester une condition, on choisit une valeur en dessous, une valeur à la frontière et une valeur au-dessus. Autre forme possible : un Si sans Sinon. Dans ce cas, si la condition est fausse, on ne fait pas l’action et on continue après Fin Si. Une condition permet de choisir ; elle ne répète pas automatiquement les actions.",
+      "seconds": 55,
+      "source": "12",
+      "cues": [
+        "Tester en dessous, à la frontière et au-dessus du seuil.",
+        "10 satisfait ≥ 10, mais pas > 10.",
+        "Sans Sinon, on continue après Fin Si si le test est faux."
+      ],
+      "icon": "fa-scale-balanced"
+    },
+    {
+      "who": "Khadija",
+      "section": "03 · Choix multiples",
+      "title": "Plusieurs valeurs, plusieurs actions",
+      "body": "<div class=\"grid\"><pre>Selon choix Faire\n  Cas 1 : Afficher(\"Ajouter\")\n  Cas 2 : Afficher(\"Consulter\")\n  Cas 3 : Afficher(\"Quitter\")\n  Défaut : Afficher(\"Choix invalide\")\nFin Selon</pre><div><h3>Un menu d’application</h3><p>On compare la valeur de <code>choix</code> à des cas précis.</p><p>Le cas <strong>Défaut</strong> traite les autres valeurs.</p><span class=\"tag\">Exemple : choix = 2 → Consulter</span></div></div>",
+      "notes": "Pour un menu comportant plusieurs options précises, une structure Selon rend la lecture simple. Si choix vaut 1, on affiche Ajouter ; s’il vaut 2, Consulter ; s’il vaut 3, Quitter. Si l’utilisateur saisit 9, le cas Défaut affiche Choix invalide. Dans notre pseudo-code, un seul cas est exécuté. Cette forme est adaptée à des valeurs discrètes, comme un numéro de menu. Pour des comparaisons de seuils ou des conditions combinées, on emploie plus naturellement des Si. Mohammed reprend maintenant la parole : après choisir une action, nous allons apprendre à la répéter.",
+      "seconds": 65,
+      "source": "12–13",
+      "cues": [
+        "Selon compare une valeur à plusieurs cas précis.",
+        "2 → Consulter ; 9 → Choix invalide via Défaut.",
+        "Un seul cas exécuté ici. Passer à Mohammed."
+      ],
+      "icon": "fa-list-check"
+    },
+    {
+      "who": "Mohammed",
+      "section": "04 · Répéter",
+      "title": "Pourquoi écrire cinq fois la même action ?",
+      "body": "<div class=\"grid\"><pre>Afficher(\"Bonjour\")\nAfficher(\"Bonjour\")\nAfficher(\"Bonjour\")\nAfficher(\"Bonjour\")\nAfficher(\"Bonjour\")</pre><div><div class=\"number\">5 → 500 ?</div><p class=\"lead\">Une boucle répète un bloc d’instructions selon une règle.</p><span class=\"tag\">Moins de répétitions écrites</span><span class=\"tag\">Une logique à vérifier</span></div></div>",
+      "notes": "Si nous voulons afficher Bonjour cinq fois, nous pouvons recopier l’instruction cinq fois. Mais pour cinq cents répétitions, cette solution devient difficile à modifier. Une boucle décrit l’action une fois, puis précise la règle de répétition. Chaque passage dans le bloc s’appelle une itération. Nous allons comparer trois formes : Pour, Tant que et Répéter. Dans chaque exemple, observez l’état de la variable, le moment du test et la raison de l’arrêt. Ces trois questions évitent beaucoup d’erreurs.",
+      "seconds": 50,
+      "source": "13–14",
+      "cues": [
+        "Écrire l’action une seule fois, définir sa répétition.",
+        "Un passage dans le bloc s’appelle une itération.",
+        "Observer la variable, le moment du test et l’arrêt."
+      ],
+      "icon": "fa-repeat"
+    },
+    {
+      "who": "Mohammed",
+      "section": "04 · Boucle Pour",
+      "title": "Pour : le nombre de répétitions est connu",
+      "body": "<div class=\"grid\"><pre>Pour i de 1 à 5 Faire\n  Afficher(i)\nFin Pour</pre><div><div class=\"demo\" data-kind=\"for\"><div class=\"cells\"><div class=\"cell\" data-cell=\"1\">1<small>itération</small></div><div class=\"cell\" data-cell=\"2\">2<small>itération</small></div><div class=\"cell\" data-cell=\"3\">3<small>itération</small></div><div class=\"cell\" data-cell=\"4\">4<small>itération</small></div><div class=\"cell\" data-cell=\"5\">5<small>itération</small></div></div><output aria-live=\"polite\">Prêt : avancez d’une étape.</output><button data-step>Étape suivante</button> <button data-reset>Recommencer</button></div><p>Bornes incluses, pas de 1.<br>Sortie attendue : <strong>1 2 3 4 5</strong></p></div></div>",
+      "notes": "La boucle Pour convient quand le nombre de passages est connu. Ici, i commence à 1 et augmente de 1 à chaque passage. Les deux bornes sont incluses : on exécute donc le bloc pour 1, 2, 3, 4 et 5. Utilisez Étape suivante pour montrer successivement les cinq sorties. Un clic supplémentaire montre l’arrêt : la valeur suivante serait 6, au-delà de la borne. Le compteur évolue selon la règle de la boucle ; nous n’ajoutons pas une deuxième incrémentation dans le bloc. De 2 à 5, il y aurait quatre passages : 2, 3, 4 et 5.",
+      "seconds": 90,
+      "source": "14",
+      "cues": [
+        "Pour : cinq passages connus, bornes 1 et 5 incluses.",
+        "Suivre i : 1 → 2 → 3 → 4 → 5, puis arrêt.",
+        "De 2 à 5 : quatre passages, car les deux bornes sont incluses."
+      ],
+      "icon": "fa-arrow-down-1-9"
+    },
+    {
+      "who": "Mohammed",
+      "section": "04 · Boucle Tant que",
+      "title": "Tant que : tester avant d’agir",
+      "body": "<div class=\"grid\"><pre>compteur ← 1\nTant que compteur ≤ 3 Faire\n  Afficher(compteur)\n  compteur ← compteur + 1\nFin Tant que</pre><div><div class=\"demo\" data-kind=\"while\"><div class=\"cells\"><div class=\"cell\" data-cell=\"1\">1<small>compteur</small></div><div class=\"cell\" data-cell=\"2\">2<small>compteur</small></div><div class=\"cell\" data-cell=\"3\">3<small>compteur</small></div><div class=\"cell\" data-cell=\"4\">4<small>compteur</small></div><div class=\"cell\" data-cell=\"5\">5<small>compteur</small></div></div><output aria-live=\"polite\">Prêt : avancez d’une étape.</output><button data-step>Étape suivante</button> <button data-reset>Recommencer</button></div><p><strong>Test → action → mise à jour → test</strong><br>Le bloc peut être exécuté zéro fois.</p></div></div>",
+      "notes": "Le test se trouve avant le bloc. Avec compteur égal à 1, la condition compteur inférieur ou égal à 3 est vraie. On affiche 1, puis on passe à 2. On recommence pour 2 puis pour 3. Après avoir affiché 3, on passe à 4. Le test devient faux et la boucle s’arrête. Avancez dans la démonstration : chaque clic correspond soit à un test, soit au bloc avec sa mise à jour. Si compteur valait déjà 4 au départ, le premier test serait faux et aucune valeur ne serait affichée. Il faut penser à l’initialisation, au test et à l’évolution de la variable.",
+      "seconds": 100,
+      "source": "13",
+      "cues": [
+        "Tant que teste avant le bloc ; zéro passage est possible.",
+        "Afficher 1, 2, 3 ; mettre le compteur à jour à chaque passage.",
+        "À 4, le test ≤ 3 est faux : arrêt."
+      ],
+      "icon": "fa-arrows-spin"
+    },
+    {
+      "who": "Mohammed",
+      "section": "04 · Boucle Répéter",
+      "title": "Répéter : agir avant de tester",
+      "body": "<div class=\"grid\"><pre>compteur ← 1\nRépéter\n  Afficher(compteur)\n  compteur ← compteur + 1\nTant que compteur ≤ 3</pre><div><div class=\"demo\" data-kind=\"repeat\"><div class=\"cells\"><div class=\"cell\" data-cell=\"1\">1<small>compteur</small></div><div class=\"cell\" data-cell=\"2\">2<small>compteur</small></div><div class=\"cell\" data-cell=\"3\">3<small>compteur</small></div><div class=\"cell\" data-cell=\"4\">4<small>compteur</small></div><div class=\"cell\" data-cell=\"5\">5<small>compteur</small></div></div><output aria-live=\"polite\">Prêt : avancez d’une étape.</output><button data-step>Étape suivante</button> <button data-reset>Recommencer</button></div><p><strong>Action → mise à jour → test</strong><br>Au moins une exécution.</p><span class=\"tag\">Convention du support OFPPT</span></div></div>",
+      "notes": "Le support emploie Répéter suivi de Tant que. Nous exécutons donc le bloc avant de tester la condition de continuation. On affiche 1, on passe à 2, puis on vérifie si 2 est inférieur ou égal à 3. C’est vrai, on recommence. Après l’affichage de 3, compteur devient 4 et le test est faux : arrêt. La différence essentielle avec Tant que est qu’il y a toujours au moins une exécution. Si compteur valait 4 dès le départ, cette boucle afficherait tout de même 4 une fois. Attention aux autres notations : Répéter jusqu’à condition s’arrête quand sa condition devient vraie. L’équivalent ici serait Jusqu’à compteur supérieur à 3. Il ne faut pas garder la même condition en changeant les mots.",
+      "seconds": 105,
+      "source": "13",
+      "cues": [
+        "Répéter… Tant que agit avant le test : au moins un passage.",
+        "Après l’affichage de 3, compteur devient 4 : arrêt.",
+        "Jusqu’à inverse la condition : ici, Jusqu’à compteur > 3."
+      ],
+      "icon": "fa-rotate"
+    },
+    {
+      "who": "Mohammed",
+      "section": "04 · Choisir sa boucle",
+      "title": "Trois formes, une question de départ",
+      "body": "<div class=\"three\"><div class=\"card\"><strong>Pour</strong><p>Combien de passages ?<br><strong>Nombre connu</strong><br>Ex. afficher de 1 à 5</p></div><div class=\"card\"><strong>Tant que</strong><p>Peut-on commencer ?<br><strong>Test avant</strong><br>De zéro à plusieurs passages</p></div><div class=\"card\"><strong>Répéter… Tant que</strong><p>Faut-il recommencer ?<br><strong>Test après</strong><br>Au moins un passage</p></div></div><p class=\"lead\">Toujours vérifier : <strong>qu’est-ce qui fait arrêter la boucle ?</strong></p>",
+      "notes": "Pour choisir, commencez par la situation du problème. Si le nombre de passages est connu, Pour est souvent pratique. Si nous devons vérifier avant de commencer, Tant que convient. Si l’action doit se produire au moins une fois, nous pouvons employer une boucle avec test à la fin. Un exemple courant est demander une saisie au moins une fois, puis recommencer si elle est invalide. Ces formes peuvent parfois exprimer le même traitement, mais certaines rendent l’intention plus claire. Dans tous les cas, nous devons pouvoir expliquer la condition qui permet l’arrêt.",
+      "seconds": 60,
+      "source": "13–14",
+      "cues": [
+        "Pour : nombre connu. Tant que : tester avant de commencer.",
+        "Répéter… Tant que : agir au moins une fois.",
+        "Toujours expliquer ce qui permet l’arrêt."
+      ],
+      "icon": "fa-shuffle"
+    },
+    {
+      "who": "Mohammed",
+      "section": "04 · Vérifier",
+      "title": "Le piège : une condition qui ne change jamais",
+      "body": "<div class=\"grid\"><pre>compteur ← 1\nTant que compteur ≤ 3 Faire\n  Afficher(compteur)\n  // Mise à jour oubliée !\nFin Tant que</pre><div class=\"card\"><h3>Que se passe-t-il ?</h3><p>1 → 1 → 1 → …</p><p>Le test reste vrai.</p><p><strong>Correction :</strong><br><code>compteur ← compteur + 1</code></p></div></div>",
+      "notes": "Lisez cet exemple avec la classe. Le compteur vaut 1 et ne change jamais. La condition reste donc vraie et le programme répète l’affichage de 1 sans fin. C’est une boucle infinie involontaire. Pour cet exemple, la correction est d’ajouter l’incrémentation dans le bloc. Mais une mise à jour ne suffit pas toujours : elle doit aller dans le bon sens. En diminuant le compteur, nous ne dépasserions jamais 3. Pour vérifier, suivons quelques valeurs et expliquons pourquoi le test finira par devenir faux. Karim va maintenant montrer comment conserver plusieurs valeurs de même type.",
+      "seconds": 60,
+      "source": "",
+      "cues": [
+        "Sans mise à jour, compteur reste à 1 : boucle infinie.",
+        "Corriger avec compteur ← compteur + 1 dans le bloc.",
+        "La mise à jour doit aller vers l’arrêt. Passer à Karim."
+      ],
+      "icon": "fa-triangle-exclamation"
+    },
+    {
+      "who": "Karim",
+      "section": "05 · Organiser",
+      "title": "Un tableau : plusieurs valeurs, un seul nom",
+      "body": "<p class=\"lead\"><code>notes</code> : cinq réels accessibles par leur indice.</p><div class=\"array-scene\"><div class=\"cells\"><div class=\"cell\" style=\"--cell-index:0\">12<small>indice 1</small></div><div class=\"cell\" style=\"--cell-index:1\"><span class=\"change-value\"><span>16</span><span>18</span></span><small>indice 2</small></div><div class=\"cell\" style=\"--cell-index:2\">9<small>indice 3</small></div><div class=\"cell\" style=\"--cell-index:3\">14<small>indice 4</small></div><div class=\"cell\" style=\"--cell-index:4\">11<small>indice 5</small></div></div></div><div class=\"route\"><div class=\"card\"><strong>Lire</strong><p>notes[2] vaut 16</p></div><div class=\"card\"><strong>Modifier</strong><p>notes[2] ← 18</p></div></div><p class=\"source\">Dans cet exemple, les indices vont de 1 à 5.</p>",
+      "notes": "Un tableau à une dimension regroupe plusieurs valeurs de même type sous un seul nom. Ici, notes contient cinq réels. Chaque emplacement possède un indice qui permet d’accéder à sa valeur. Dans notre convention, le premier indice est 1 : notes de 2 vaut donc 16. L’affectation notes de 2 reçoit 18 remplace seulement cette deuxième valeur. La capacité est de cinq éléments et les indices valides vont de 1 à 5. Selon le langage, les indices peuvent commencer à 0 ; il faudra alors adapter la notation. Nous restons ici sur ce tableau simple, sans tableaux multidimensionnels.",
+      "seconds": 70,
+      "source": "14",
+      "cues": [
+        "Un tableau regroupe plusieurs valeurs du même type.",
+        "Indices de 1 à 5 ici : notes[2] vaut 16, puis reçoit 18.",
+        "Certains langages commencent à 0. Rester sur une dimension."
+      ],
+      "icon": "fa-table-cells"
+    },
+    {
+      "who": "Karim",
+      "section": "05 · Traduire",
+      "title": "L’algorithme décrit, le langage exprime",
+      "body": "<div class=\"grid\"><div><h3>La logique · pseudo-code</h3><pre>Saisir(a)\nSaisir(b)\nmoyenne ← (a + b) / 2\nAfficher(moyenne)</pre></div><div><h3>Une traduction · Python</h3><pre>a = float(input())\nb = float(input())\nmoyenne = (a + b) / 2\nprint(moyenne)</pre></div></div><p>Même démarche, une syntaxe et des outils d’exécution différents.</p>",
+      "notes": "L’algorithme représente la méthode de résolution. Un langage de programmation permet d’exprimer cette méthode sous une forme utilisable par ses outils d’exécution. À gauche, le pseudo-code donne la logique ; à droite, Python reprend le même calcul. input lit du texte, float le convertit en nombre et print affiche le résultat. Nous supposons ici une saisie numérique valide. On pourrait traduire la même logique dans d’autres langages. Selon le langage et son environnement, le programme passe par de la compilation, de l’interprétation ou une combinaison des deux. Changer de syntaxe ne corrige pas automatiquement un algorithme erroné.",
+      "seconds": 65,
+      "source": "6–7",
+      "cues": [
+        "L’algorithme donne la méthode ; le langage donne une syntaxe.",
+        "Même calcul en pseudo-code et en Python.",
+        "input lit, float convertit, print affiche ; saisie valide supposée."
+      ],
+      "icon": "fa-code"
+    },
+    {
+      "who": "Karim",
+      "section": "06 · Synthèse",
+      "title": "Trois structures pour organiser l’exécution",
+      "body": "<div class=\"three\"><div class=\"card\"><strong><span class=\"synth-symbol\">→</span>Séquence</strong><p>Faire les actions dans l’ordre.<br>Saisir → calculer → afficher</p></div><div class=\"card\"><strong><span class=\"synth-symbol\">⑂</span>Condition</strong><p>Choisir un chemin.<br>Si / Sinon · Selon</p></div><div class=\"card\"><strong><span class=\"synth-symbol spinning\">↻</span>Boucle</strong><p>Répéter un bloc.<br>Pour · Tant que · Répéter</p></div></div><p class=\"lead\">Les données sont conservées ; les structures organisent les actions.</p>",
+      "notes": "Nous pouvons maintenant résumer. La séquence exécute les actions dans l’ordre. La condition choisit les actions selon un test. La boucle répète un bloc selon une règle. Les variables conservent les valeurs nécessaires et les tableaux regroupent des valeurs de même type. Ces éléments se combinent : par exemple, parcourir des notes avec une boucle, tester chaque note avec une condition et afficher un message. Pour rester dans le cadre de notre exposé, retenons surtout leur rôle et le déroulement de leur exécution.",
+      "seconds": 50,
+      "source": "9–14",
+      "cues": [
+        "Séquence : ordonner. Condition : choisir. Boucle : répéter.",
+        "Variables et tableaux conservent les données.",
+        "Ces structures peuvent se combiner dans une même solution."
+      ],
+      "icon": "fa-layer-group"
+    },
+    {
+      "who": "Karim",
+      "section": "06 · Exemples résolus",
+      "title": "À chaque situation, sa structure",
+      "body": "<div class=\"three\"><div class=\"card\"><strong>Afficher de 1 à 10</strong><p>Un nombre de passages connu.</p><span class=\"tag\">Pour</span></div><div class=\"card\"><strong>Vérifier une moyenne</strong><p>Comparer la moyenne au seuil de 10.</p><span class=\"tag\">Si / Sinon</span></div><div class=\"card\"><strong>Valider une saisie</strong><p>Demander au moins une fois, puis recommencer si nécessaire.</p><span class=\"tag\">Répéter… Tant que</span></div></div><p class=\"lead\">La structure choisie exprime la logique de la solution.</p>",
+      "notes": "Voici trois exemples résolus. Pour afficher les nombres de 1 à 10, la boucle Pour est adaptée : les dix passages sont connus. Pour vérifier une moyenne, Si permet de choisir un traitement selon le seuil ; Sinon décrit le cas où le test est faux. Pour valider une saisie, une boucle avec test après le bloc permet de demander une première valeur, puis de recommencer tant qu’elle est invalide. Ces exemples montrent que le choix dépend du déroulement souhaité et du moment où l’on doit tester une condition.",
+      "seconds": 75,
+      "source": "",
+      "cues": [
+        "Afficher de 1 à 10 : Pour, car les dix passages sont connus.",
+        "Vérifier la moyenne : Si / Sinon pour choisir selon le seuil.",
+        "Valider une saisie : Répéter… Tant que la valeur est invalide."
+      ],
+      "icon": "fa-circle-check"
+    },
+    {
+      "who": "Karim",
+      "section": "Conclusion",
+      "title": "Une bonne solution commence<br>par une logique claire.",
+      "body": "<p class=\"lead\">Identifier les données. Organiser les actions.<br>Suivre l’exécution. Vérifier le résultat.</p><div><span class=\"tag\">Mohammed</span><span class=\"tag\">Anas</span><span class=\"tag\">Khadija</span><span class=\"tag\">Karim</span></div><p class=\"institution source\"></p><p><strong>Merci pour votre attention</strong></p><p class=\"source\">Base pédagogique : OFPPT · Culture et techniques avancées du numérique · p. 6–14.</p>",
+      "notes": "Pour conclure, un algorithme transforme des données d’entrée en résultats grâce à des étapes précises. Les séquences, les conditions et les boucles permettent d’organiser ces étapes. Avant de coder, nous pouvons vérifier la logique à la main avec quelques exemples, puis tester le programme après sa traduction. Une solution claire repose sur des données identifiées, des actions bien organisées et un résultat vérifié. Merci pour votre attention.",
+      "seconds": 100,
+      "source": "6–14",
+      "cues": [
+        "Retenir : données → actions organisées → résultat vérifié.",
+        "Tester la logique avant et après la traduction en code.",
+        "Conclure sur une logique claire et remercier pour l’attention."
+      ],
+      "icon": "fa-flag-checkered"
+    }
+  ]
+};
+const DEFAULTS=WEB_DEFAULTS.identity;
+let embedded={};try{embedded=JSON.parse(document.querySelector('#user-overrides').textContent||'{}')}catch(e){}
+let config={...DEFAULTS};try{const saved=JSON.parse(localStorage.getItem('algo-config-v2')||'{}');for(const k of Object.keys(DEFAULTS))if(typeof saved[k]==='string'&&saved[k].trim())config[k]=saved[k].slice(0,200)}catch(e){}for(const k of Object.keys(DEFAULTS))if(typeof embedded.identity?.[k]==='string')config[k]=embedded.identity[k].slice(0,200);
+const slides=WEB_DEFAULTS.slides.map(s=>({...s,cues:[...s.cues]})),cues=slides.map(s=>[...s.cues]);
+let noteOverrides={};try{noteOverrides=JSON.parse(localStorage.getItem('algo-oral-v3')||'{}')||{}}catch(e){}if(embedded.notes&&typeof embedded.notes==='object')noteOverrides={...noteOverrides,...embedded.notes};
+for(let i=0;i<slides.length;i++){const n=noteOverrides[i];if(n&&typeof n.notes==='string'&&Array.isArray(n.cues)&&n.cues.every(t=>typeof t==='string')){slides[i].notes=n.notes;cues[i]=[...n.cues]}}
+let savedBehavior={};try{savedBehavior=JSON.parse(localStorage.getItem('algo-behavior-v3')||'{}')||{}}catch(e){}savedBehavior={...savedBehavior,...embedded.behavior};let customCursor=savedBehavior.customCursor??WEB_DEFAULTS.behavior.customCursor,mouseRelief=savedBehavior.mouseRelief??WEB_DEFAULTS.behavior.mouseRelief;
+document.querySelector('#font-awesome').href=WEB_DEFAULTS.behavior.fontAwesomeUrl;
+for(const [k,v] of Object.entries(WEB_DEFAULTS.appearance))document.documentElement.style.setProperty('--'+k,v);
+document.documentElement.style.setProperty('--relief-angle',Math.max(0,Math.min(10,WEB_DEFAULTS.behavior.reliefDegrees))+'deg');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const memberKeys={Mohammed:'name1',Anas:'name2',Khadija:'name3',Karim:'name4'};
+function personalize(text,html=false){return text.replace(/Mohammed|Anas|Khadija|Karim/g,n=>html?esc(config[memberKeys[n]]):config[memberKeys[n]])}
+const plain=t=>t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const audience=new URLSearchParams(location.search).get('display')==='slides';document.body.classList.toggle('audience',audience);
+const session=new URLSearchParams(location.search).get('session')||('s'+Math.random().toString(36).slice(2));
+let idx=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1)),projectionWindow=null,connected=false,paused=false,autoDemo=WEB_DEFAULTS.behavior.autoDemo,demoStep=0,motionOff=WEB_DEFAULTS.behavior.motionOff,lastDemo=Date.now(),lastTick=Date.now(),lastAck=0;
+let demoEpoch=Date.now(),demoPausedAt=0,renderedSlideIndex=null;
+let channel;try{channel=new BroadcastChannel('algo-'+session)}catch(e){}
+const reduced=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+function effectiveReduced(){return motionOff||Boolean(reduced&&reduced.matches)}
+const demoSequences={for:[['i = 1 · afficher 1',1],['i = 2 · afficher 2',2],['i = 3 · afficher 3',3],['i = 4 · afficher 4',4],['i = 5 · afficher 5',5],['Valeur suivante : 6 > 5 · arrêt. Sortie : 1 2 3 4 5',0]],while:[['Test : 1 ≤ 3 → Vrai',1],['Afficher 1 ; compteur ← 2',2],['Test : 2 ≤ 3 → Vrai',2],['Afficher 2 ; compteur ← 3',3],['Test : 3 ≤ 3 → Vrai',3],['Afficher 3 ; compteur ← 4',4],['Test : 4 ≤ 3 → Faux · arrêt. Sortie : 1 2 3',4]],repeat:[['Afficher 1 ; compteur ← 2',2],['Test : 2 ≤ 3 → Vrai · recommencer',2],['Afficher 2 ; compteur ← 3',3],['Test : 3 ≤ 3 → Vrai · recommencer',3],['Afficher 3 ; compteur ← 4',4],['Test : 4 ≤ 3 → Faux · arrêt. Sortie : 1 2 3',4]]};
+function demoKind(){return idx===12?'for':idx===13?'while':idx===14?'repeat':null}
+function packet(type,extra={}){return {app:'algo-v2',session,type,...extra}}
+function transmit(message){if(channel)channel.postMessage(message);const peer=audience?window.opener:projectionWindow;if(peer&&!peer.closed)try{peer.postMessage(message,location.origin==='null'?'*':location.origin)}catch(e){}}
+function state(){return {idx,config:{...config},paused,autoDemo,demoStep,demoEpoch,motionOff,customCursor,mouseRelief}}
+function sendState(){if(!audience)transmit(packet('state',state()))}
+function updateMotion(){document.body.classList.toggle('paused',paused);document.body.classList.toggle('no-motion',effectiveReduced());$('#pausemotion').textContent=paused?'Reprendre les animations':'Mettre les animations en pause';$('#pausemotion').setAttribute('aria-pressed',String(paused));$('#motionoff').checked=motionOff;$('#autodemo').checked=autoDemo;document.body.classList.toggle('mouse-relief',mouseRelief);if(!customCursor)document.body.classList.remove('cursor-active');if(effectiveReduced()||!mouseRelief)applyPointer(0,0)}
+function updateStatus(){if(audience)return;connected=lastAck>0&&Date.now()-lastAck<5500;$('#status').textContent=connected?'Projection connectée · notes et paramètres privés sur cet écran.':projectionWindow&&!projectionWindow.closed?'Connexion à la projection…':'Projection fermée · ouvrez-la puis déplacez-la sur le vidéoprojecteur.'}
+function renderPrint(){$('#print').innerHTML=slides.map((s,i)=>`<section class="printpage"><h2>${i+1}. ${esc(plain(s.title))}</h2><p><strong>${esc(personalize(s.who))}</strong> · Repère : ${s.seconds} secondes</p><ul>${cues[i].map(t=>`<li>${esc(personalize(t))}</li>`).join('')}</ul></section>`).join('')}
+function diagram(){if(idx===0||idx===21)return '<div class="title-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="orbit-core">{ }</div></div>';return ''}
+
+function render(broadcast=false){const s=slides[idx];const outgoing=audience&&renderedSlideIndex!==null&&renderedSlideIndex!==idx?document.querySelector('#slidehost > .slide:not(.slide-outgoing)'):null;const direction=renderedSlideIndex===null||idx>=renderedSlideIndex?1:-1;if(audience){$('#slidehost').innerHTML=`<article class="slide"><div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div><div class="eyebrow"><span><i class="fa-solid ${esc(s.icon)} topic-mini" aria-hidden="true"></i> ALGORITHMIQUE / ${esc(s.section)}</span><span>${String(idx+1).padStart(2,'0')} / ${slides.length}</span></div><${idx===0?'h1':'h2'}>${s.title}</${idx===0?'h1':'h2'}>${personalize(s.body,true)}${diagram()}<div class="topic-emblem" aria-hidden="true"><i class="fa-solid ${esc(s.icon)}"></i></div><footer class="foot"><span class="speaker">${esc(personalize(s.who))}</span><span>${s.source?'OFPPT · p. '+s.source:'Exemple pédagogique'} · Rôle et structures des algorithmes</span></footer></article>`;$('#progress').style.width=((idx+1)/slides.length*100)+'%';document.querySelectorAll('.institution').forEach(e=>e.textContent=`${config.group} · ${config.school} · ${config.teacher}`);document.querySelectorAll('#slidehost > .slide:not(.slide-outgoing) .card').forEach((card,i)=>card.style.setProperty('--card-i',i));document.querySelectorAll('.card strong').forEach(e=>{e.insertAdjacentHTML('afterbegin',`<i class="fa-solid ${esc(s.icon)} card-fa" aria-hidden="true"></i>`)});document.querySelectorAll('pre').forEach(pre=>{const lines=pre.textContent.split('\n');pre.style.setProperty('--scan-time',Math.max(6,lines.length)*1.1+'s');pre.innerHTML=lines.map((line,i)=>`<span class="code-line" style="--line-delay:${i*1.1}s">${esc(line)||' '}</span>`).join('')});const d=$('.demo');if(d){const visual=document.createElement('div');visual.className='loop-visual';visual.setAttribute('aria-hidden','true');visual.innerHTML=`<svg class="loop-svg" viewBox="0 0 400 90" preserveAspectRatio="none"><path id="loop-route-${idx}" d="M60 12 H340 A33 33 0 0 1 340 78 H60 A33 33 0 0 1 60 12 Z"/><circle class="loop-dot" r="5" cx="60" cy="12"/></svg><b>${idx===12?'compteur → action → suivant':idx===13?'<em>TEST</em> → action → mise à jour':'action → mise à jour → <em>TEST</em>'}</b>`;d.prepend(visual);const readout=document.createElement('div');readout.className='demo-readout';readout.innerHTML='<span>Compteur : <strong data-counter>1</strong></span><span>Sortie : <strong data-output>—</strong></span>';d.appendChild(readout)}transitionSlides(outgoing,document.querySelector('#slidehost > .slide'),direction);renderedSlideIndex=idx;}else{$('#count').textContent=`${idx+1} / ${slides.length}`;$('#jump').value=idx;$('#prev').disabled=idx===0;$('#next').disabled=idx===slides.length-1;$('#ntitle').textContent=plain(s.title);$('#speakername').textContent=personalize(s.who);$('#nmeta').textContent=`DIAPOSITIVE ${idx+1} / ${slides.length} · REPÈRE ${Math.floor(s.seconds/60)} MIN ${s.seconds%60} S`;$('#ntext').innerHTML='<ul>'+cues[idx].map(t=>'<li>'+esc(personalize(t))+'</li>').join('')+'</ul>';$('#longnotes').textContent=personalize(s.notes);$('#notestatus').textContent=noteOverrides[idx]?'Texte oral personnalisé.':'';$('#nnext').textContent=idx<slides.length-1?'À suivre : '+personalize(slides[idx+1].who)+' — '+plain(slides[idx+1].title):'Fin de la présentation';$('#democontrols').hidden=!demoKind();updateStatus()}
+updateMotion();applyDemo();history.replaceState(null,'','#'+(idx+1));if(broadcast)sendState()}
+
+function demoStateAt(kind,step){const seq=demoSequences[kind],entry=step>0?seq[Math.min(step,seq.length)-1]:['Départ : compteur = 1. Suivez le premier passage.',1];let values=[];if(kind==='for'){for(let i=1;i<=Math.min(step,5);i++)values.push(i)}else{for(let i=0;i<Math.min(step,seq.length);i++){const m=seq[i][0].match(/^Afficher (\d)/);if(m)values.push(Number(m[1]))}}return {text:entry[0],counter:kind==='for'&&step===seq.length?6:entry[1],values}}
+function applyDemo(){const kind=demoKind();if(!kind)return;const seq=demoSequences[kind],view=demoStateAt(kind,demoStep);if(audience){const d=$('.demo');if(!d)return;d.querySelector('output').textContent=view.text;d.querySelectorAll('.cell').forEach(c=>c.classList.toggle('on',+c.dataset.cell===view.counter));const counter=d.querySelector('[data-counter]'),output=d.querySelector('[data-output]');if(counter)counter.textContent=String(view.counter);if(output)output.textContent=view.values.join(' · ')||'—';updateLoopDot(Date.now())}else{$('#demostatus').textContent=view.text;$('#stepdemo').disabled=demoStep>=seq.length}}
+function demoCycleLength(kind){const count=demoSequences[kind].length;return (count-1)*WEB_DEFAULTS.behavior.demoIntervalMs+WEB_DEFAULTS.behavior.demoEndPauseMs}
+function demoStepAt(now,kind){const elapsed=Math.max(0,now-demoEpoch),phase=elapsed%demoCycleLength(kind);return Math.min(demoSequences[kind].length,Math.floor(phase/WEB_DEFAULTS.behavior.demoIntervalMs)+1)}
+function tickDemo(now){const kind=demoKind();if(!kind||!autoDemo||paused||effectiveReduced())return false;const next=demoStepAt(now,kind);if(next===demoStep)return false;demoStep=next;applyDemo();return true}
+function seedDemo(){demoEpoch=Date.now();demoPausedAt=paused?demoEpoch:0;demoStep=demoKind()&&autoDemo&&!paused&&!effectiveReduced()?1:0}
+function updateLoopDot(now){if(!audience||paused||effectiveReduced())return;const svg=document.querySelector('#slidehost > .slide:not(.slide-outgoing) .loop-svg');if(!svg)return;const path=svg.querySelector('path'),dot=svg.querySelector('.loop-dot');if(!path||!dot||typeof path.getTotalLength!=='function')return;const phase=Math.max(0,now-demoEpoch)/(WEB_DEFAULTS.behavior.demoIntervalMs*2)%1,point=path.getPointAtLength(path.getTotalLength()*phase);dot.setAttribute('cx',String(point.x));dot.setAttribute('cy',String(point.y))}
+function transitionSlides(previous,next,direction){if(!previous||!next)return;if(effectiveReduced()||typeof next.animate!=='function'){previous.remove?.();return}const host=$('#slidehost');previous.classList.add('slide-outgoing');previous.setAttribute('aria-hidden','true');previous.setAttribute('inert','');host.appendChild(previous);const from=direction>0?'translate3d(45%,0,-500px) rotateY(-65deg)':'translate3d(-45%,0,-500px) rotateY(65deg)',to=direction>0?'translate3d(-30%,0,-1600px) rotateY(65deg) scale(.88)':'translate3d(30%,0,-1600px) rotateY(-65deg) scale(.88)';next.style.transformOrigin=direction>0?'left center':'right center';previous.style.transformOrigin=direction>0?'right center':'left center';const options={duration:WEB_DEFAULTS.behavior.transitionMs,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'};next.animate([{transform:from},{transform:'none'}],options);next.animate([{opacity:0},{opacity:1}],{duration:WEB_DEFAULTS.behavior.transitionFadeMs,easing:'ease',fill:'both'});const exit=previous.animate([{transform:'none'},{transform:to}],options);previous.animate([{opacity:1},{opacity:0}],{duration:WEB_DEFAULTS.behavior.transitionFadeMs,easing:'ease',fill:'both'});exit.finished.then(()=>previous.remove(),()=>previous.remove())}
+function go(n){const next=Math.max(0,Math.min(slides.length-1,n));if(audience){transmit(packet('command',{action:'goto',idx:next}));if(!window.opener&&!channel){idx=next;demoStep=0;render()}return}if(next===idx)return;idx=next;lastDemo=Date.now();seedDemo();render(true)}
+function advanceDemo(){const k=demoKind();if(!k)return;demoStep=Math.min(demoStep+1,demoSequences[k].length);lastDemo=Date.now();applyDemo();sendState()}
+function togglePause(){if(audience){transmit(packet('command',{action:'pause'}));return}const now=Date.now();paused=!paused;if(paused)demoPausedAt=now;else if(demoPausedAt){demoEpoch+=now-demoPausedAt;demoPausedAt=0}lastDemo=now;updateMotion();sendState()}
+function validState(m){return Number.isInteger(m.idx)&&m.idx>=0&&m.idx<slides.length&&Number.isInteger(m.demoStep)&&m.demoStep>=0&&m.demoStep<=7&&m.config&&Object.keys(DEFAULTS).every(k=>typeof m.config[k]==='string'&&m.config[k].length<=200)}
+function receive(m){if(!m||m.app!=='algo-v2'||m.session!==session)return;if(m.type==='pointer'&&audience&&Number.isFinite(m.x)&&Number.isFinite(m.y)){applyPointer(m.x,m.y);return}if(m.type==='ready'&&!audience){lastAck=Date.now();sendState();updateStatus()}else if(m.type==='ping'&&audience)transmit(packet('ack'));else if(m.type==='ack'&&!audience){lastAck=Date.now();updateStatus()}else if(m.type==='state'&&audience&&validState(m)){const redraw=idx!==m.idx||JSON.stringify(config)!==JSON.stringify(m.config);idx=m.idx;config={...m.config};paused=!!m.paused;autoDemo=!!m.autoDemo;demoStep=m.demoStep;motionOff=!!m.motionOff;if(Number.isFinite(m.demoEpoch))demoEpoch=m.demoEpoch;customCursor=m.customCursor!==false;mouseRelief=m.mouseRelief!==false;if(redraw)render();else{updateMotion();applyDemo()}transmit(packet('ack'))}else if(m.type==='command'&&!audience){if(m.action==='goto'&&Number.isInteger(m.idx))go(m.idx);if(m.action==='pause')togglePause()}}
+if(channel)channel.onmessage=e=>receive(e.data);window.addEventListener('message',e=>{if(e.source===window.opener||e.source===projectionWindow)receive(e.data)});
+function openProjection(){if(projectionWindow&&!projectionWindow.closed){projectionWindow.focus();sendState();return}const u=new URL(location.href);u.search='';u.searchParams.set('display','slides');u.searchParams.set('session',session);u.hash=String(idx+1);projectionWindow=window.open(u.href,'algo-projection-'+session,'popup=yes,width=1280,height=720');if(!projectionWindow){$('#status').textContent='Le navigateur a bloqué la fenêtre. Autorisez les fenêtres contextuelles pour ce fichier.';return}lastAck=0;updateStatus()}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){/* Le raccourci plein écran du navigateur reste disponible. */}}
+$('#jump').innerHTML=slides.map((s,i)=>`<option value="${i}">${i+1} · ${esc(plain(s.title))}</option>`).join('');$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);$('#jump').onchange=e=>go(+e.target.value);$('#project').onclick=openProjection;$('#pausemotion').onclick=togglePause;$('#motionoff').onchange=e=>{motionOff=e.target.checked;seedDemo();updateMotion();applyDemo();sendState()};$('#autodemo').onchange=e=>{autoDemo=e.target.checked;seedDemo();updateMotion();applyDemo();sendState()};$('#stepdemo').onclick=()=>{autoDemo=false;$('#autodemo').checked=false;advanceDemo()};$('#resetdemo').onclick=()=>{seedDemo();lastDemo=Date.now();applyDemo();sendState()};$('#printnotes').onclick=()=>window.print();
+$('#settings').onclick=()=>{for(const key of Object.keys(DEFAULTS))$('#'+key).value=config[key];$('#customcursor').checked=customCursor;$('#mouserelief').checked=mouseRelief;$('#config').showModal();cursorLayer($('#config'))};$('#close').onclick=()=>$('#config').close();$('#configform').onsubmit=e=>{e.preventDefault();for(const key of Object.keys(DEFAULTS))config[key]=$('#'+key).value.trim()||DEFAULTS[key];customCursor=$('#customcursor').checked;mouseRelief=$('#mouserelief').checked;try{localStorage.setItem('algo-config-v2',JSON.stringify(config));localStorage.setItem('algo-behavior-v3',JSON.stringify({customCursor,mouseRelief}))}catch(e){}$('#config').close();renderPrint();render(true)};
+document.addEventListener('keydown',e=>{if($('#config').open||$('#oral-dialog').open||e.target.id==='mousepad'||/INPUT|SELECT|TEXTAREA|SUMMARY/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(idx+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(idx-1)}if(e.key==='Home'){e.preventDefault();go(0)}if(e.key==='End'){e.preventDefault();go(slides.length-1)}if(e.key.toLowerCase()==='f'&&audience)full();if(e.key.toLowerCase()==='p'&&!audience)openProjection();if(e.key.toLowerCase()==='a')togglePause()});if(audience)$('#stage').addEventListener('dblclick',e=>{if(!e.target.closest('button'))full()});
+if(reduced&&reduced.addEventListener)reduced.addEventListener('change',()=>{seedDemo();lastDemo=Date.now();updateMotion();applyDemo();sendState()});
+let elapsed=0,running=false;$('#clock').onclick=()=>{running=!running;lastTick=Date.now();$('#clock').textContent=running?'Pause':'Démarrer'};$('#resetclock').onclick=()=>{elapsed=0;lastTick=Date.now();$('#timer').textContent='00:00'};
+setInterval(()=>{const now=Date.now();if(!audience){if(running){elapsed+=(now-lastTick)/1000;$('#timer').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0')}if(tickDemo(now))sendState();updateStatus()}lastTick=now},250);
+setInterval(()=>{if(audience)transmit(packet('ack'));else{transmit(packet('ping'));if(projectionWindow&&!projectionWindow.closed)sendState()}},1800);
+
+function applyPointer(x,y){const allowed=mouseRelief&&!paused&&!effectiveReduced();const nx=allowed?Math.max(-1,Math.min(1,x)):0,ny=allowed?Math.max(-1,Math.min(1,y)):0;document.documentElement.style.setProperty('--mouse-x',String(nx));document.documentElement.style.setProperty('--mouse-y',String(ny));$('#padpoint').style.left=((nx+1)*50)+'%';$('#padpoint').style.top=((ny+1)*50)+'%'}
+let pointerSent=0;
+function pilot(x,y){applyPointer(x,y);if(!audience)transmit(packet('pointer',{x,y}))}
+$('#mousepad').addEventListener('pointermove',e=>{if(Date.now()-pointerSent<32)return;pointerSent=Date.now();const r=e.currentTarget.getBoundingClientRect();pilot((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
+$('#mousepad').addEventListener('pointerleave',()=>pilot(0,0));
+let keyX=0,keyY=0;$('#mousepad').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key)){e.preventDefault();e.stopPropagation();keyX=e.key==='Home'?0:Math.max(-1,Math.min(1,keyX+(e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0)));keyY=e.key==='Home'?0:Math.max(-1,Math.min(1,keyY+(e.key==='ArrowDown'?.2:e.key==='ArrowUp'?-.2:0)));pilot(keyX,keyY)}});
+// Detect actual glyphs under the pointer in both the control and projection windows.
+// A text container alone is insufficient: empty card padding should keep the circle.
+function isSelectableTextAtPointer(e){
+  const el=e.target instanceof Element?e.target:null;
+  if(!el||el.closest('button,a,select,summary,#mousepad,[contenteditable="false"]'))return false;
+  if(el.closest('textarea,input:not([type="checkbox"]):not([type="radio"]),[contenteditable="true"]'))return true;
+  if(el.closest('.cursor-dot,.cursor-ring')||getComputedStyle(el).userSelect==='none')return false;
+  const x=e.clientX,y=e.clientY;
+  if(!document.caretRangeFromPoint&&!document.caretPositionFromPoint)return Boolean(el.closest('p,h1,h2,h3,li,strong,b,span,code,pre,.lead,.foot'));
+  let node=null;
+  if(document.caretRangeFromPoint){const range=document.caretRangeFromPoint(x,y);node=range&&range.startContainer;}
+  else {const pos=document.caretPositionFromPoint(x,y);node=pos&&pos.offsetNode;}
+  if(!node)return false;
+  const parent=node.nodeType===Node.TEXT_NODE?node.parentElement:node;
+  if(!parent||!(parent===el||el.contains(parent)||parent.contains(el)))return false;
+  // Check that the pointer is actually over a text fragment, not its surrounding whitespace.
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const candidates=[];
+  if(node.nodeType===Node.TEXT_NODE)candidates.push(node);
+  else while(walker.nextNode())candidates.push(walker.currentNode);
+  for(const t of candidates){
+    if(!t.textContent.trim())continue;
+    const r=document.createRange();r.selectNodeContents(t);
+    for(const rect of r.getClientRects())if(x>=rect.left-2&&x<=rect.right+2&&y>=rect.top-2&&y<=rect.bottom+2)return true;
+  }
+  return false;
+}
+document.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;if(customCursor){document.body.classList.add('cursor-active');const hover=Boolean(e.target.closest('button,a,input,textarea,select,summary,#mousepad'));document.body.classList.toggle('cursor-hover',hover);document.body.classList.toggle('cursor-text',isSelectableTextAtPointer(e));for(const id of ['#cursor-dot','#cursor-ring']){const c=$(id);c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'}}if(audience&&Date.now()-pointerSent>32){pointerSent=Date.now();const r=$('#stage').getBoundingClientRect();applyPointer((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)}});
+document.addEventListener('pointerleave',()=>{document.body.classList.remove('cursor-active');if(audience)applyPointer(0,0)});window.addEventListener('blur',()=>document.body.classList.remove('cursor-active'));
+function cursorLayer(target){for(const id of ['#cursor-dot','#cursor-ring'])target.appendChild($(id))}
+for(const id of ['#config','#oral-dialog'])$(id).addEventListener('close',()=>cursorLayer(document.body));
+function saveOralStorage(){try{localStorage.setItem('algo-oral-v3',JSON.stringify(noteOverrides))}catch(e){}}
+$('#editnotes').onclick=()=>{$('#shortedit').value=cues[idx].join('\n');$('#longedit').value=slides[idx].notes;$('#oral-dialog').showModal();cursorLayer($('#oral-dialog'))};$('#closeoral').onclick=()=>$('#oral-dialog').close();$('#resetoral').onclick=()=>{$('#shortedit').value=WEB_DEFAULTS.slides[idx].cues.join('\n');$('#longedit').value=WEB_DEFAULTS.slides[idx].notes};
+$('#oralform').onsubmit=e=>{e.preventDefault();const short=$('#shortedit').value.split('\n').map(s=>s.trim()).filter(Boolean),long=$('#longedit').value.trim();noteOverrides[idx]={cues:short.length?short:[...WEB_DEFAULTS.slides[idx].cues],notes:long||WEB_DEFAULTS.slides[idx].notes};cues[idx]=[...noteOverrides[idx].cues];slides[idx].notes=noteOverrides[idx].notes;saveOralStorage();$('#oral-dialog').close();renderPrint();render()};
+function exportDataJSON(){return JSON.stringify({identity:config,notes:noteOverrides,behavior:{customCursor,mouseRelief}}).replace(/</g,'\\u003c')}
+function exportHtml(){const copy=document.documentElement.cloneNode(true);copy.querySelector('#user-overrides').textContent=exportDataJSON();copy.querySelector('body').className='';copy.style.removeProperty('--mouse-x');copy.style.removeProperty('--mouse-y');copy.querySelector('#timer').textContent='00:00';copy.querySelector('#clock').textContent='Démarrer';copy.querySelector('#slidehost').innerHTML='';copy.querySelector('#progress').style.width='0%';copy.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));const blob=new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='algorithmes-equipe.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#notestatus').textContent='Fichier HTML exporté avec les paramètres et les textes oraux.'}
+$('#exporthtml').onclick=exportHtml;
+
+
+function projectionFrame(){if(audience){const now=Date.now();tickDemo(now);updateLoopDot(now)}requestAnimationFrame(projectionFrame)}
+if(audience&&typeof requestAnimationFrame==='function')requestAnimationFrame(projectionFrame);
+
+window.addEventListener('beforeunload',()=>{if(channel)channel.close()});seedDemo();renderPrint();render();if(audience)transmit(packet('ready'));
+
+
+</script><div class="cursor-dot" id="cursor-dot" aria-hidden="true" style="left: 1570px; top: 546px;"></div><div class="cursor-ring" id="cursor-ring" aria-hidden="true" style="left: 1570px; top: 546px;"></div></body></html>

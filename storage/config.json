@@ -1,0 +1,56 @@
+{
+  "className": "DEV OWFS 202 • 2025/2027",
+  "school" : "ISTA Hay Salam",
+  "maintainer": "Mohammed Rahali",
+  "presentations": [
+    {
+      "title": "Rôle et structures des algorithmes",
+      "description": "Découvrir les fondamentaux de l’algorithmique : variables, conditions, boucles, tableaux et structures de contrôle à travers des démonstrations interactives.",
+      "link": "/algorithmes/",
+      "category": "Algorithmique",
+      "module": "Culture et techniques avancées du numérique",
+      "slides": 22,
+      "tags": [
+        "Algorithmes",
+        "Pseudo-code",
+        "Python"
+      ],
+      "icon": "diagram-project",
+      "accent": "green",
+      "authors": ["Mohammed Rahali", "Anass Nouiri", "Khadija El-amoury ", "Karim Oulmoaalam "]
+    },
+    {
+      "title": "SonarQube",
+      "description": "Mesurer la qualité du code source, comprendre les métriques et analyser un projet PHP avec SonarQube.",
+      "link": "/sonarqube/",
+      "category": "Développement & DevOps",
+      "module": "M110 · Approche Agile",
+      "slides": 12,
+      "tags": [
+        "Qualité du code",
+        "PHP",
+        "Analyse statique"
+      ],
+      "icon": "code",
+      "accent": "blue",
+      "authors": ["Mohammed Rahali"]
+    },
+    {
+      "title": "DevOps & CI/CD",
+      "description": "Comprendre la culture DevOps, découvrir le cycle de vie logiciel et automatiser les tests, la livraison et le déploiement avec des pipelines GitLab CI/CD.",
+      "link": "/devops/",
+      "category": "Développement & DevOps",
+      "module": "M110 · Approche Agile",
+      "slides": 15,
+      "tags": [
+        "DevOps",
+        "CI/CD",
+        "GitLab",
+        "Automatisation"
+      ],
+      "icon": "infinity",
+      "accent": "purple",
+      "authors": ["Oussama Mouhhaje"]
+    }
+  ]
+}
