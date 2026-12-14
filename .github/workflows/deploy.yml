@@ -10,24 +10,43 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Deploy website
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+      - name: Deploy website via FTPS
         env:
-          NODE_OPTIONS: "--tls-max-v1.2"
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: ./
-          server-dir: ./dev202.site.je/htdocs/
-          timeout: 120000
-          log-level: verbose
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/README.md
-            **/node_modules/**
-            **/.env*
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s globstar
+
+          while IFS= read -r -d '' file; do
+
+            case "/$file" in
+              */.git*|*/README.md|*/node_modules/*|*/.env*)
+                echo "Skipping: $file"
+                continue
+                ;;
+            esac
+
+            echo "Uploading: $file"
+
+            curl \
+              --ssl-reqd \
+              --tlsv1.2 \
+              --tls-max 1.2 \
+              --ftp-pasv \
+              --ftp-create-dirs \
+              --retry 5 \
+              --retry-all-errors \
+              --retry-delay 5 \
+              --connect-timeout 15 \
+              --max-time 60 \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              --upload-file "$file" \
+              "ftp://$FTP_SERVER/dev202.site.je/htdocs/$file"
+
+            echo "Successfully uploaded: $file"
+            sleep 1
+
+          done < <(git ls-files -z)
