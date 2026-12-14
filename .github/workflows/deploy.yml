@@ -12,16 +12,22 @@ jobs:
 
       - name: Deploy project
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-
         with:
-          server: ${{ secrets.FTP_SERVER }} 
-          username: ${{ secrets.FTP_USERNAME }} 
-          password: ${{ secrets.FTP_PASSWORD }} 
-          protocol: ftps 
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
           local-dir: ./
           server-dir: ./dev202.site.je/htdocs/
+          timeout: 120000
+          log-level: verbose
+          dangerous-clean-slate: false
           exclude: |
-            **/.git*
             **/.git*
             **/.git*/**
             **/README.md
+            **/node_modules/**
+            **/.env*
+        
+        
