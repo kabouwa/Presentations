@@ -1,0 +1,1748 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "id": "redux-m204",
+    "language": "fr",
+    "title": "Redux et son écosystème",
+    "moduleCode": "M204",
+    "kind": "Présentation interactive",
+    "coverLabel": "Travail de recherche",
+    "program": "Développement Digital – option Web Full Stack"
+  },
+  "institution": "ISTA Hay Salam",
+  "module": "M204 – Développement front-end",
+  "teacher": "Khalid MZIBRA",
+  "group": "DEV OWFS 202",
+  "academicYear": "2025/2026",
+  "activePresenter": "mohammed-rahali",
+  "presenters": [
+    {
+      "id": "mohammed-rahali",
+      "name": "Mohammed Rahali"
+    }
+  ],
+  "appearance": {
+    "primary": "#764ABC",
+    "background": "#FAF9FD",
+    "ink": "#211B30"
+  },
+  "animations": {
+    "enabled": true,
+    "cursor": true,
+    "tilt": true,
+    "parallax": true,
+    "circularBorder": true,
+    "particles": true,
+    "transitionDuration": 390,
+    "animationIntensity": 0.85
+  },
+  "navigation": {
+    "hash": true,
+    "restore": true,
+    "sections": [
+      {
+        "id": "intro",
+        "title": "Ouverture",
+        "start": "couverture"
+      },
+      {
+        "id": "middleware",
+        "title": "Middlewares",
+        "start": "middlewares"
+      },
+      {
+        "id": "thunk",
+        "title": "Redux Thunk",
+        "start": "thunk"
+      },
+      {
+        "id": "devtools",
+        "title": "Redux DevTools",
+        "start": "devtools"
+      },
+      {
+        "id": "store",
+        "title": "Store Redux",
+        "start": "api-store"
+      },
+      {
+        "id": "classes",
+        "title": "Composants de type classe",
+        "start": "classes"
+      },
+      {
+        "id": "toolkit",
+        "title": "Redux Toolkit",
+        "start": "toolkit"
+      },
+      {
+        "id": "projet",
+        "title": "Mini-projet",
+        "start": "mini-projet"
+      },
+      {
+        "id": "fin",
+        "title": "Conclusion",
+        "start": "conclusion"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "devoir",
+      "title": "recherche redux 2026 2027.pdf",
+      "type": "Document du cours"
+    },
+    {
+      "id": "cours",
+      "title": "Redux_M204_Dev_OWFS_202_simple.pdf",
+      "type": "Document du cours"
+    },
+    {
+      "id": "redux",
+      "title": "Redux",
+      "url": "https://redux.js.org/"
+    },
+    {
+      "id": "rtk",
+      "title": "Redux Toolkit",
+      "url": "https://redux-toolkit.js.org/"
+    },
+    {
+      "id": "rr",
+      "title": "React Redux",
+      "url": "https://react-redux.js.org/"
+    },
+    {
+      "id": "api",
+      "title": "Store API",
+      "url": "https://redux.js.org/api/store"
+    },
+    {
+      "id": "mw",
+      "title": "applyMiddleware",
+      "url": "https://redux.js.org/api/applyMiddleware"
+    },
+    {
+      "id": "th",
+      "title": "Writing Logic with Thunks",
+      "url": "https://redux.js.org/usage/writing-logic-thunks"
+    },
+    {
+      "id": "cs",
+      "title": "configureStore",
+      "url": "https://redux-toolkit.js.org/api/configureStore"
+    },
+    {
+      "id": "ca",
+      "title": "createAction",
+      "url": "https://redux-toolkit.js.org/api/createAction"
+    },
+    {
+      "id": "cr",
+      "title": "createReducer",
+      "url": "https://redux-toolkit.js.org/api/createReducer"
+    },
+    {
+      "id": "slice",
+      "title": "createSlice",
+      "url": "https://redux-toolkit.js.org/api/createSlice"
+    },
+    {
+      "id": "connect",
+      "title": "connect",
+      "url": "https://react-redux.js.org/api/connect"
+    },
+    {
+      "id": "hooks",
+      "title": "Hooks",
+      "url": "https://react-redux.js.org/api/hooks"
+    },
+    {
+      "id": "dt",
+      "title": "Redux DevTools",
+      "url": "https://github.com/reduxjs/redux-devtools"
+    },
+    {
+      "id": "listener",
+      "title": "Listener middleware",
+      "url": "https://redux-toolkit.js.org/api/createListenerMiddleware"
+    }
+  ],
+  "slides": [
+    {
+      "id": "couverture",
+      "sectionId": "intro",
+      "title": "Redux et son écosystème",
+      "subtitle": "Du clic dans un composant React au nouvel état du store.",
+      "layout": "cover",
+      "blocks": [
+        {
+          "type": "heading",
+          "lines": [
+            "Redux",
+            "et son écosystème"
+          ]
+        },
+        {
+          "type": "diagram",
+          "variant": "atlas",
+          "title": "Le circuit d’une action",
+          "nodes": [
+            {
+              "id": "0",
+              "label": "Store"
+            },
+            {
+              "id": "1",
+              "label": "Action"
+            },
+            {
+              "id": "2",
+              "label": "Reducer"
+            },
+            {
+              "id": "3",
+              "label": "Vue React"
+            }
+          ],
+          "edges": [
+            {
+              "source": "3",
+              "target": "1",
+              "label": "dispatch"
+            },
+            {
+              "source": "1",
+              "target": "2",
+              "label": "transmission"
+            },
+            {
+              "source": "2",
+              "target": "0",
+              "label": "nouvel état"
+            },
+            {
+              "source": "0",
+              "target": "3",
+              "label": "sélection"
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Partir d’un clic sur un compteur.",
+          "Suivre sa valeur jusqu’à l’écran."
+        ],
+        "oral": "Deux écrans affichent le même compteur. Si je clique sur +1 dans le premier, comment le second apprend-il la nouvelle valeur ? Nous allons suivre l’action dans le store, observer le calcul du reducer et regarder comment React reflète ce changement.",
+        "seconds": 35
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "redux",
+        "rr"
+      ],
+      "staticExport": {
+        "layout": "cover",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": true
+      }
+    },
+    {
+      "id": "sommaire",
+      "sectionId": "intro",
+      "title": "Sommaire",
+      "subtitle": "Choisissez un chapitre pour rejoindre son exemple.",
+      "layout": "agenda",
+      "blocks": [
+        {
+          "type": "steps",
+          "sectionLinks": [
+            "middleware",
+            "thunk",
+            "devtools",
+            "store",
+            "classes",
+            "toolkit",
+            "projet"
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Repérer les six sujets du devoir.",
+          "Terminer par leur application au mini-projet."
+        ],
+        "oral": "Pour préparer un sujet tiré au sort, commencez par situer le concept sur le trajet de l’action. Expliquez son rôle, puis faites prédire le résultat d’un exemple avant de le montrer. Chaque chapitre peut être abordé séparément.",
+        "seconds": 30
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "redux"
+      ],
+      "staticExport": {
+        "layout": "agenda",
+        "blockOrder": [
+          0
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "pourquoi",
+      "sectionId": "intro",
+      "title": "Pourquoi Redux ?",
+      "subtitle": "Où placer une valeur utilisée par plusieurs composants ?",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "diagram",
+          "variant": "comparisonTree",
+          "title": "Deux trajets pour la même valeur",
+          "nodes": [
+            {
+              "id": "0",
+              "label": "Page"
+            },
+            {
+              "id": "1",
+              "label": "Section"
+            },
+            {
+              "id": "2",
+              "label": "Panneau"
+            },
+            {
+              "id": "3",
+              "label": "Compteur"
+            },
+            {
+              "id": "4",
+              "label": "Store"
+            },
+            {
+              "id": "5",
+              "label": "Vue A"
+            },
+            {
+              "id": "6",
+              "label": "Vue B"
+            }
+          ],
+          "edges": [
+            {
+              "source": "0",
+              "target": "1",
+              "label": "prop"
+            },
+            {
+              "source": "1",
+              "target": "2",
+              "label": "prop"
+            },
+            {
+              "source": "2",
+              "target": "3",
+              "label": "prop"
+            },
+            {
+              "source": "4",
+              "target": "5",
+              "label": ""
+            },
+            {
+              "source": "4",
+              "target": "6",
+              "label": ""
+            }
+          ],
+          "groups": [
+            {
+              "label": "Props en cascade",
+              "nodes": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "label": "État partagé",
+              "nodes": [
+                "4",
+                "5",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Choisir la portée de l’état",
+          "items": [
+            {
+              "title": "État local",
+              "text": "Le texte d’un champ peut rester dans le composant qui le modifie."
+            },
+            {
+              "title": "Prop drilling",
+              "text": "Des parents intermédiaires transmettent la valeur sans l’utiliser."
+            },
+            {
+              "title": "Store commun",
+              "text": "Vue A ← Store → Vue B. Chaque composant sélectionne la valeur partagée."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Comparer les trajets.",
+          "Identifier les données qui restent locales."
+        ],
+        "oral": "Un parent commun suffit souvent pour deux composants voisins. Lorsque plusieurs branches lisent et modifient les mêmes données, les props intermédiaires deviennent difficiles à suivre. Redux centralise alors les transitions. Une petite application peut conserver tout son état dans React.",
+        "seconds": 55
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "redux",
+        "hooks"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "architecture",
+      "sectionId": "intro",
+      "title": "Architecture de Redux",
+      "subtitle": "Un clic décrit un événement. Le reducer calcule le prochain état.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "diagram",
+          "variant": "cycle",
+          "title": "Flux unidirectionnel",
+          "nodes": [
+            {
+              "id": "0",
+              "label": "Vue React"
+            },
+            {
+              "id": "1",
+              "label": "dispatch"
+            },
+            {
+              "id": "2",
+              "label": "Reducer"
+            },
+            {
+              "id": "3",
+              "label": "Store"
+            }
+          ],
+          "edges": [
+            {
+              "source": "0",
+              "target": "1",
+              "label": "action"
+            },
+            {
+              "source": "1",
+              "target": "2",
+              "label": "transmet"
+            },
+            {
+              "source": "2",
+              "target": "3",
+              "label": "nouvel état"
+            },
+            {
+              "source": "3",
+              "target": "0",
+              "label": "abonnement"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Lire une transition",
+          "items": [
+            {
+              "title": "Action et payload",
+              "text": "Le type nomme l’événement. Le payload transporte une donnée, par exemple la quantité 3."
+            },
+            {
+              "title": "Reducer",
+              "text": "Il combine l’état courant et l’action pour calculer le prochain état."
+            },
+            {
+              "title": "Store et vue",
+              "text": "Le store conserve le state et avertit les abonnés. La vue relit sa sélection."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Suivre les flèches.",
+          "Distinguer le store de l’état qu’il contient."
+        ],
+        "oral": "Si le compteur vaut deux, envoyer counter/add avec un payload de trois produit cinq. Dispatch fait parvenir l’action au reducer. Le store conserve la nouvelle valeur, disponible avec getState. React Redux compare ensuite la sélection du composant pour déterminer si son affichage doit changer.",
+        "seconds": 60
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "api",
+        "rr"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "middlewares",
+      "sectionId": "middleware",
+      "title": "Les middlewares",
+      "subtitle": "Une étape intermédiaire peut observer une action avant sa transmission.",
+      "layout": "wide",
+      "blocks": [
+        {
+          "type": "diagram",
+          "variant": "flow",
+          "title": "Position dans le flux",
+          "nodes": [
+            {
+              "id": "0",
+              "label": "dispatch"
+            },
+            {
+              "id": "1",
+              "label": "Middleware"
+            },
+            {
+              "id": "2",
+              "label": "Reducer"
+            }
+          ],
+          "edges": [
+            {
+              "source": "0",
+              "target": "1",
+              "label": ""
+            },
+            {
+              "source": "1",
+              "target": "2",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": "Trois usages",
+          "items": [
+            {
+              "title": "Journaliser",
+              "text": "Associer chaque action aux états avant et après son passage."
+            },
+            {
+              "title": "Attendre une réponse",
+              "text": "Lancer une requête puis dispatcher son résultat."
+            },
+            {
+              "title": "Centraliser les effets",
+              "text": "Regrouper les accès externes pour conserver des reducers purs."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Situer le middleware entre dispatch et reducer.",
+          "Donner un exemple d’effet externe."
+        ],
+        "oral": "Chaque middleware enveloppe le maillon suivant. Il peut transmettre une action, en envoyer une autre ou interrompre sa propagation. Un logger peut lire le nouvel état après le retour de next. Un reducer doit produire un résultat prévisible à partir des mêmes entrées.",
+        "seconds": 55
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "mw"
+      ],
+      "staticExport": {
+        "layout": "wide",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "pipeline",
+      "sectionId": "middleware",
+      "title": "Le trajet d’une action",
+      "subtitle": "Chaque middleware choisit de poursuivre la chaîne ou de lancer un nouveau dispatch.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "middleware.js",
+          "language": "javascript",
+          "code": "const middleware = store => next => action => {\n  const avant = store.getState()\n  const résultat = next(action)\n  console.log(avant, store.getState())\n  return résultat\n}"
+        },
+        {
+          "type": "diagram",
+          "variant": "pipeline",
+          "title": "Transmission par next(action)",
+          "nodes": [
+            {
+              "id": "0",
+              "label": "dispatch"
+            },
+            {
+              "id": "1",
+              "label": "Logger"
+            },
+            {
+              "id": "2",
+              "label": "Suivant"
+            },
+            {
+              "id": "3",
+              "label": "Reducer"
+            }
+          ],
+          "edges": [
+            {
+              "source": "0",
+              "target": "1",
+              "label": ""
+            },
+            {
+              "source": "1",
+              "target": "2",
+              "label": ""
+            },
+            {
+              "source": "2",
+              "target": "3",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Identifier store, next et action.",
+          "Comparer next(action) et store.dispatch(action)."
+        ],
+        "oral": "Store donne accès à getState et dispatch. Next représente le reste de la chaîne. Next(action) avance d’un maillon. Store.dispatch(action) repart du début de la chaîne enrichie. Renvoyer systématiquement la même action au départ peut créer une boucle. Le paquet animé suit le trajet de next.",
+        "seconds": 60
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "mw"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "logger",
+      "sectionId": "middleware",
+      "title": "Un logger pour observer le store",
+      "subtitle": "Déclenchez une action et comparez les valeurs encadrant next(action).",
+      "layout": "lab",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "logger.js",
+          "language": "javascript",
+          "code": "export const logger = store => next => action => {\n  const avant = store.getState()\n  console.log(\"Avant\", avant)\n  console.log(\"Action\", action)\n  const résultat = next(action)\n  console.log(\"Après\", store.getState())\n  return résultat\n}"
+        },
+        {
+          "type": "demo",
+          "model": "logger",
+          "title": "Journal des actions",
+          "params": {
+            "actions": {
+              "increment": "counter/increment",
+              "decrement": "counter/decrement",
+              "reset": "counter/reset"
+            },
+            "initialValue": 0
+          },
+          "staticExport": {
+            "initialState": {
+              "value": 0
+            },
+            "action": {
+              "type": "counter/increment"
+            },
+            "resultingState": {
+              "value": 1
+            }
+          }
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Lire l’état avant next.",
+          "Prédire la première ligne du journal."
+        ],
+        "oral": "Avec un compteur à zéro, counter/increment donne un. Le logger encadre la transmission par deux lectures de l’état. Dans cette chaîne synchrone, la seconde lecture voit le résultat du reducer. Renvoyer le résultat de next préserve la valeur de retour attendue par l’appelant.",
+        "seconds": 65
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "mw",
+        "api"
+      ],
+      "staticExport": {
+        "layout": "lab",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "thunk",
+      "sectionId": "thunk",
+      "title": "Redux Thunk",
+      "subtitle": "Une fonction dispatchée peut lire le store et décider quand envoyer une action.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "comparison",
+          "title": "Deux rythmes d’exécution",
+          "items": [
+            {
+              "title": "Action synchrone",
+              "text": "Le reducer traite l’objet transmis pendant l’appel à dispatch."
+            },
+            {
+              "title": "Traitement asynchrone",
+              "text": "Le thunk attend une opération, puis dispatche des objets décrivant son résultat."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "filename": "incrementIfOdd.js",
+          "language": "javascript",
+          "code": "export const incrementIfOdd = () =>\n  (dispatch, getState) => {\n    const { value } = getState().counter\n    if (value % 2 !== 0) {\n      dispatch({ type: \"counter/increment\" })\n    }\n  }\n\nstore.dispatch(incrementIfOdd())"
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Thunk reconnaît une fonction.",
+          "Nommer ses arguments dispatch et getState."
+        ],
+        "oral": "Un thunk peut être synchrone. Si le compteur vaut trois, la fonction lit cette valeur et envoie une action ordinaire. À quatre, elle s’arrête. Pour une requête, le même mécanisme permet d’attendre une réponse hors du reducer. Un reducer qui dépend du réseau ne peut pas reproduire son résultat à partir de ses seules entrées.",
+        "seconds": 60
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "th"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "thunk-api",
+      "sectionId": "thunk",
+      "title": "Charger des utilisateurs",
+      "subtitle": "Le thunk décrit le début, la réussite et l’échec d’une requête.",
+      "layout": "lab",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "users.js",
+          "language": "javascript",
+          "code": "export const fetchUsers = () => async dispatch => {\n  dispatch({ type: \"users/request\" })\n  try {\n    const response = await fetch(\"/api/users\")\n    if (!response.ok) {\n      throw new Error(\"HTTP \" + response.status)\n    }\n    const users = await response.json()\n    dispatch({ type: \"users/success\", payload: users })\n  } catch (error) {\n    dispatch({ type: \"users/failure\", error: error.message })\n  }\n}",
+          "previewLines": [
+            3,
+            9
+          ]
+        },
+        {
+          "type": "demo",
+          "model": "fetch",
+          "title": "Requête simulée",
+          "params": {
+            "events": [
+              "users/request",
+              "users/success",
+              "users/failure"
+            ],
+            "records": [
+              {
+                "id": 1
+              },
+              {
+                "id": 2
+              }
+            ],
+            "error": "HTTP 503",
+            "delay": 650
+          },
+          "staticExport": {
+            "initialState": {
+              "status": "idle",
+              "users": []
+            },
+            "action": [
+              "users/request",
+              "users/success"
+            ],
+            "resultingState": {
+              "status": "succeeded",
+              "users": [
+                {
+                  "id": 1
+                },
+                {
+                  "id": 2
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Observer l’attente.",
+          "Tester une réussite puis un échec."
+        ],
+        "oral": "Le code complet appelle une route de l’application. Fetch ne rejette pas automatiquement une réponse HTTP 503, d’où le test response.ok. La simulation utilise une attente et deux identifiants locaux. Une erreur produit un message sérialisable que l’interface peut montrer avant un nouvel essai.",
+        "seconds": 70
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "th"
+      ],
+      "staticExport": {
+        "layout": "lab",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "devtools",
+      "sectionId": "devtools",
+      "title": "Inspecter avec Redux DevTools",
+      "subtitle": "L’historique associe une action à la modification qu’elle a provoquée.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "Ouvrir l’inspecteur",
+          "items": [
+            {
+              "title": "Installer",
+              "text": "Ajouter Redux DevTools depuis la boutique d’extensions du navigateur."
+            },
+            {
+              "title": "Connecter",
+              "text": "Ouvrir les outils de développement puis l’onglet Redux. configureStore active l’intégration par défaut."
+            },
+            {
+              "title": "Inspecter",
+              "text": "Choisir une action pour examiner son contenu et le résultat du reducer."
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "title": "Une incrémentation",
+          "items": [
+            {
+              "title": "Action",
+              "text": "{ type: \"counter/increment\" }"
+            },
+            {
+              "title": "State",
+              "text": "{ counter: { value: 1 } }"
+            },
+            {
+              "title": "Diff",
+              "text": "counter.value passe de 0 à 1."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Retrouver le type puis le champ modifié.",
+          "Décider de la politique de production."
+        ],
+        "oral": "Pour diagnostiquer un compteur bloqué, cherchez d’abord l’action, puis la propriété modifiée. Configurez devTools en fonction du déploiement. Gardez les jetons et mots de passe hors du store et des actions, car l’historique peut les exposer. Notre exemple contient seulement une valeur numérique.",
+        "seconds": 55
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "cs",
+        "dt"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "time-travel",
+      "sectionId": "devtools",
+      "title": "Revenir à un état antérieur",
+      "subtitle": "Sélectionnez une action pour relire l’instantané correspondant.",
+      "layout": "lab",
+      "blocks": [
+        {
+          "type": "demo",
+          "model": "history",
+          "title": "Simulation de Redux DevTools",
+          "params": {
+            "actions": {
+              "increment": "counter/increment",
+              "decrement": "counter/decrement",
+              "reset": "counter/reset"
+            },
+            "initialValue": 0,
+            "seed": [
+              "increment",
+              "increment",
+              "decrement"
+            ]
+          },
+          "staticExport": {
+            "initialState": {
+              "history": [
+                0,
+                1,
+                2,
+                1
+              ],
+              "selected": 3
+            },
+            "action": {
+              "selectSnapshot": 2
+            },
+            "resultingState": {
+              "value": 2,
+              "diff": {
+                "before": 1,
+                "after": 2
+              }
+            }
+          }
+        },
+        {
+          "type": "cards",
+          "title": "Lire l’historique",
+          "items": [
+            {
+              "title": "Instantané",
+              "text": "Chaque ligne conserve le résultat de l’action."
+            },
+            {
+              "title": "Différence",
+              "text": "L’inspecteur compare la sélection à l’instantané précédent."
+            },
+            {
+              "title": "Retour au présent",
+              "text": "Retrouver le dernier état conserve l’historique."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Choisir une ancienne ligne.",
+          "Revenir au présent et réinitialiser."
+        ],
+        "oral": "Les trois actions de départ donnent un, deux puis un. Demandez quelle action a diminué le compteur. Une sélection ancienne expose la valeur de cet instant. Le voyage dans le temps ne peut pas annuler une requête déjà envoyée ni une écriture effectuée sur un serveur.",
+        "seconds": 55
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "dt",
+        "redux"
+      ],
+      "staticExport": {
+        "layout": "lab",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "api-store",
+      "sectionId": "store",
+      "title": "Manipuler directement le store",
+      "subtitle": "Le store expose des méthodes de lecture, d’envoi et d’abonnement.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "observer.js",
+          "language": "javascript",
+          "code": "const unsubscribe = store.subscribe(() => {\n  console.log(store.getState())\n})\n\nstore.dispatch({ type: \"counter/increment\" })\nconst état = store.getState()\nunsubscribe()"
+        },
+        {
+          "type": "cards",
+          "title": "Contrat de l’API",
+          "items": [
+            {
+              "title": "getState()",
+              "text": "Renvoie l’état courant. Les données se consultent en lecture seule."
+            },
+            {
+              "title": "dispatch(action)",
+              "text": "Transmet l’action qui déclenche le calcul du reducer."
+            },
+            {
+              "title": "subscribe(listener)",
+              "text": "Appelle l’abonné après un dispatch traité. La fonction renvoyée retire cet abonnement."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "store.listen() ne fait pas partie de Redux. Le listener middleware de Toolkit fournit une API distincte."
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Prédire le rappel.",
+          "Distinguer subscribe du listener middleware."
+        ],
+        "oral": "Le rappel de subscribe ne reçoit ni l’action ni le state. Il peut appeler getState pour lire la nouvelle valeur. Une fois unsubscribe appelé, les dispatchs suivants ne déclenchent plus ce rappel. L’API createListenerMiddleware de Redux Toolkit permet séparément de réagir à des actions et à des conditions avec startListening.",
+        "seconds": 60
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "api",
+        "listener"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1,
+          2
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "compteur",
+      "sectionId": "store",
+      "title": "Le store en direct",
+      "subtitle": "Coupez l’abonnement, puis observez le dispatch suivant.",
+      "layout": "lab",
+      "blocks": [
+        {
+          "type": "demo",
+          "model": "store",
+          "title": "Compteur et abonnement",
+          "params": {
+            "actions": {
+              "increment": "counter/increment",
+              "decrement": "counter/decrement",
+              "reset": "counter/reset"
+            },
+            "initialValue": 0
+          },
+          "staticExport": {
+            "initialState": {
+              "value": 0
+            },
+            "action": {
+              "type": "counter/increment"
+            },
+            "resultingState": {
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "steps",
+          "title": "Expérience",
+          "items": [
+            {
+              "title": "Incrémenter",
+              "text": "Vérifiez le state, la dernière action et les notifications."
+            },
+            {
+              "title": "Se désabonner",
+              "text": "Envoyez une autre action. Le store continue de calculer son état."
+            },
+            {
+              "title": "Se réabonner",
+              "text": "Le prochain dispatch appelle à nouveau l’abonné."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Prédire la valeur après désabonnement.",
+          "Comparer valeur du store et nombre de rappels."
+        ],
+        "oral": "Un reset envoyé quand la valeur est déjà zéro peut tout de même notifier les abonnés au store. React Redux effectue une comparaison de la sélection avant de demander un rendu. Réinitialiser la simulation restaure également son abonnement et ses compteurs.",
+        "seconds": 60
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "api"
+      ],
+      "staticExport": {
+        "layout": "lab",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "classes",
+      "sectionId": "classes",
+      "title": "Redux dans un composant classe",
+      "subtitle": "Provider fournit le store. connect transmet à la classe les props dont elle a besoin.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "CounterClass.jsx",
+          "language": "jsx",
+          "code": "import { Component } from \"react\"\nimport { connect } from \"react-redux\"\nimport { increment } from \"./counterSlice\"\n\nclass CounterClass extends Component {\n  render() {\n    const { value, increment } = this.props\n    return <button onClick={increment}>{value}</button>\n  }\n}\n\nexport default connect(\n  state => ({ value: state.counter.value }),\n  { increment }\n)(CounterClass)",
+          "previewLines": [
+            5,
+            15
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Du store aux props",
+          "items": [
+            {
+              "title": "Provider",
+              "text": "Placer la classe connectée sous <Provider store={store}>."
+            },
+            {
+              "title": "connect",
+              "text": "Sélectionner la valeur et lier le créateur increment au dispatch."
+            },
+            {
+              "title": "this.props",
+              "text": "La classe lit value et appelle increment. Les hooks s’utilisent dans les composants fonctions et les hooks personnalisés."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Identifier l’origine des props.",
+          "Suivre le clic jusqu’au dispatch."
+        ],
+        "oral": "La classe peut se limiter à son affichage. Le composant renvoyé par connect accède au store du Provider. Avec la forme objet, React Redux enveloppe increment dans une fonction qui dispatche l’action produite. CounterSlice exporte ce créateur dans le chapitre Toolkit.",
+        "seconds": 65
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "connect",
+        "rr",
+        "hooks"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "map-props",
+      "sectionId": "classes",
+      "title": "Du store aux props",
+      "subtitle": "Deux fonctions déterminent ce que la classe peut lire et déclencher.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "connexion.js",
+          "language": "javascript",
+          "code": "const mapStateToProps = state => ({\n  value: state.counter.value\n})\n\nconst mapDispatchToProps = dispatch => ({\n  increment: () => dispatch(increment())\n})\n\nexport default connect(\n  mapStateToProps, mapDispatchToProps\n)(CounterClass)"
+        },
+        {
+          "type": "comparison",
+          "title": "Le même bouton en React",
+          "items": [
+            {
+              "title": "mapStateToProps",
+              "text": "Transforme une partie de l’état en props. Dans un composant fonction, useSelector lit la valeur."
+            },
+            {
+              "title": "mapDispatchToProps",
+              "text": "Expose des fonctions qui dispatchent des actions. Dans un composant fonction, useDispatch fournit dispatch."
+            },
+            {
+              "title": "Au clic",
+              "text": "La classe appelle this.props.increment(). Le composant fonction appelle dispatch(increment())."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Repérer la valeur dans les deux API.",
+          "Comparer les gestionnaires de clic."
+        ],
+        "oral": "La fonction de sélection doit rester pure. Si le compteur change, le composant connecté reçoit une nouvelle prop value. La forme objet de la diapositive précédente est un raccourci de liaison. La forme fonction permet de définir soi-même le gestionnaire.",
+        "seconds": 55
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "connect",
+        "hooks"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "toolkit",
+      "sectionId": "toolkit",
+      "title": "Pourquoi Redux Toolkit ?",
+      "subtitle": "Les outils officiels réduisent le code nécessaire pour écrire le même flux Redux.",
+      "layout": "wide",
+      "blocks": [
+        {
+          "type": "comparison",
+          "title": "Deux bibliothèques complémentaires",
+          "items": [
+            {
+              "title": "Redux classique",
+              "text": "Types, créateurs d’actions et switch du reducer sont écrits séparément. createStore est l’API historique."
+            },
+            {
+              "title": "Redux Toolkit",
+              "text": "createSlice regroupe les transitions. configureStore assemble les reducers et les middlewares."
+            },
+            {
+              "title": "React Redux",
+              "text": "Cette bibliothèque relie les composants au store avec Provider, connect et les hooks."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "filename": "terminal",
+          "language": "shell",
+          "code": "npm install @reduxjs/toolkit react-redux"
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Identifier le rôle de chaque paquet.",
+          "Retrouver le modèle action, reducer et store."
+        ],
+        "oral": "Redux Toolkit est la façon recommandée d’écrire Redux aujourd’hui. Une action possède toujours un type et le reducer détermine le nouvel état. L’installation ajoute deux paquets car la création du store et la liaison avec React ont des responsabilités distinctes.",
+        "seconds": 50
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "redux",
+        "rtk",
+        "rr"
+      ],
+      "staticExport": {
+        "layout": "wide",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "action-reducer",
+      "sectionId": "toolkit",
+      "title": "createAction et createReducer",
+      "subtitle": "Le créateur construit l’action. Le reducer décrit sa conséquence.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "points.js",
+          "language": "javascript",
+          "code": "import { createAction, createReducer }\n  from \"@reduxjs/toolkit\"\n\nexport const add = createAction(\"counter/add\")\n\nexport const reducer = createReducer(\n  { value: 0 },\n  builder => {\n    builder.addCase(add, (state, action) => {\n      state.value += action.payload\n    })\n  }\n)"
+        },
+        {
+          "type": "cards",
+          "title": "Que produit add(3) ?",
+          "items": [
+            {
+              "title": "createAction",
+              "text": "add(3) renvoie { type: \"counter/add\", payload: 3 }. Il reste à dispatcher cet objet."
+            },
+            {
+              "title": "createReducer",
+              "text": "builder.addCase associe ce type à une mise à jour du compteur."
+            },
+            {
+              "title": "Immer",
+              "text": "Le case reducer modifie un brouillon. Immer préserve l’état original et produit le suivant."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Lire le payload dans addCase.",
+          "Identifier le brouillon Immer."
+        ],
+        "oral": "Avec value égal à zéro, dispatcher add(3) produit un nouvel objet dans lequel value vaut trois. L’objet initial reste intact. L’écriture qui ressemble à une mutation est permise dans le case reducer enveloppé par Immer. En dehors de ce contexte, les données du store restent en lecture seule.",
+        "seconds": 60
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "ca",
+        "cr"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "slice",
+      "sectionId": "toolkit",
+      "title": "createSlice",
+      "subtitle": "Un domaine regroupe son état initial et ses règles de mise à jour.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "counterSlice.js",
+          "language": "javascript",
+          "code": "import { createSlice } from \"@reduxjs/toolkit\"\n\nconst initialState = { value: 0 }\nconst slice = createSlice({\n  name: \"counter\",\n  initialState,\n  reducers: {\n    increment(state) { state.value += 1 },\n    decrement(state) { state.value -= 1 },\n    reset() { return initialState }\n  }\n})\nexport const { increment, decrement, reset } = slice.actions\nexport default slice.reducer",
+          "previewLines": [
+            3,
+            12
+          ]
+        },
+        {
+          "type": "diagram",
+          "variant": "mapping",
+          "title": "Depuis la définition du slice",
+          "nodes": [
+            {
+              "id": "0",
+              "label": "counter"
+            },
+            {
+              "id": "1",
+              "label": "increment"
+            },
+            {
+              "id": "2",
+              "label": "counter/increment"
+            },
+            {
+              "id": "3",
+              "label": "slice.actions"
+            },
+            {
+              "id": "4",
+              "label": "slice.reducer"
+            }
+          ],
+          "edges": [
+            {
+              "source": "0",
+              "target": "2",
+              "label": "nom"
+            },
+            {
+              "source": "1",
+              "target": "2",
+              "label": "clé"
+            },
+            {
+              "source": "2",
+              "target": "3",
+              "label": "créateur"
+            },
+            {
+              "source": "2",
+              "target": "4",
+              "label": "traitement"
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Repérer name, initialState et reducers.",
+          "Identifier les deux exports."
+        ],
+        "oral": "Le nom counter et la clé increment déterminent le type counter/increment. slice.actions.increment construit l’objet. slice.reducer traite ce type grâce à la règle déclarée sous increment. Reset renvoie l’état initial. Ouvrez le code complet pour voir les exports utilisés par les autres fichiers.",
+        "seconds": 65
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "slice"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "configure-store",
+      "sectionId": "toolkit",
+      "title": "Configurer le store",
+      "subtitle": "Les clés de reducer déterminent les branches de l’état racine.",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "store.js",
+          "language": "javascript",
+          "code": "import { configureStore } from \"@reduxjs/toolkit\"\nimport counter from \"./counterSlice\"\nimport users from \"./usersSlice\"\nimport { logger } from \"./logger\"\n\nexport const store = configureStore({\n  reducer: { counter, users },\n  middleware: (getDefaultMiddleware) =>\n    getDefaultMiddleware().concat(logger),\n  devTools: process.env.NODE_ENV !== \"production\"\n})"
+        },
+        {
+          "type": "cards",
+          "title": "Configuration obtenue",
+          "items": [
+            {
+              "title": "Deux branches",
+              "text": "Lire state.counter.value et state.users selon le domaine."
+            },
+            {
+              "title": "Middleware par défaut",
+              "text": "Thunk accepte les fonctions. En développement, des contrôles détectent notamment les mutations et les valeurs non sérialisables."
+            },
+            {
+              "title": "Ajouter le logger",
+              "text": "concat conserve les middlewares fournis et place le logger après eux."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "filename": "usersSlice.js",
+          "code": "import { createSlice } from \"@reduxjs/toolkit\"\n\nconst users = createSlice({\n  name: \"users\",\n  initialState: { status: \"idle\", list: [], error: null },\n  reducers: {},\n  extraReducers: builder => {\n    builder.addCase(\"users/request\", state => {\n      state.status = \"pending\"\n      state.error = null\n    })\n    builder.addCase(\"users/success\", (state, action) => {\n      state.status = \"succeeded\"\n      state.list = action.payload\n    })\n    builder.addCase(\"users/failure\", (state, action) => {\n      state.status = \"failed\"\n      state.error = action.error\n    })\n  }\n})\nexport default users.reducer"
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Lire les clés de reducer.",
+          "Situer le logger par rapport à thunk."
+        ],
+        "oral": "Users désigne le reducer exporté par usersSlice.js. Placé après thunk, le logger observe les objets émis par celui-ci. Remplacer la liste entière supprimerait les middlewares par défaut. L’exemple suppose un outil de compilation qui fournit process.env.NODE_ENV. Avec Vite, on peut utiliser import.meta.env.DEV.",
+        "seconds": 60
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "cs",
+        "mw",
+        "th"
+      ],
+      "staticExport": {
+        "layout": "split",
+        "blockOrder": [
+          0,
+          1,
+          2
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "react",
+      "sectionId": "toolkit",
+      "title": "Relier le store à React",
+      "subtitle": "Le composant sélectionne une valeur et dispatche une action au clic.",
+      "layout": "lab",
+      "blocks": [
+        {
+          "type": "code",
+          "filename": "Counter.jsx",
+          "language": "jsx",
+          "code": "import { useDispatch, useSelector } from \"react-redux\"\nimport { increment } from \"./counterSlice\"\n\nexport default function Counter() {\n  const value = useSelector(s => s.counter.value)\n  const dispatch = useDispatch()\n  return <button onClick={() => dispatch(increment())}>\n    {value}\n  </button>\n}",
+          "previewLines": [
+            4,
+            10
+          ]
+        },
+        {
+          "type": "demo",
+          "model": "component",
+          "title": "Composant React simulé",
+          "params": {
+            "actions": {
+              "increment": "counter/increment",
+              "decrement": "counter/decrement",
+              "reset": "counter/reset"
+            },
+            "initialValue": 0,
+            "noChangeAction": "screen/viewed"
+          },
+          "staticExport": {
+            "initialState": {
+              "value": 0
+            },
+            "action": {
+              "type": "counter/increment"
+            },
+            "resultingState": {
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "code",
+          "filename": "main.jsx",
+          "language": "jsx",
+          "code": "import { createRoot } from \"react-dom/client\"\nimport { Provider } from \"react-redux\"\nimport { store } from \"./store\"\nimport Counter from \"./Counter\"\n\ncreateRoot(document.getElementById(\"root\")).render(\n  <Provider store={store}><Counter /></Provider>\n)"
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Suivre le Provider depuis main.jsx.",
+          "Comparer les rendus pour deux actions."
+        ],
+        "oral": "Dans src/, main.jsx monte le Provider. Store.js assemble counterSlice.js, usersSlice.js et logger.js. Counter.jsx lit la valeur du compteur. Le bouton Même sélection envoie une autre action qui ne change pas cette valeur. Le composant simulé ne demande alors aucun rendu supplémentaire.",
+        "seconds": 65
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "cs",
+        "rr",
+        "hooks"
+      ],
+      "staticExport": {
+        "layout": "lab",
+        "blockOrder": [
+          0,
+          1,
+          2
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "mini-projet",
+      "sectionId": "projet",
+      "title": "Mini-projet pratique",
+      "subtitle": "Application illustrative de gestion de tâches, à adapter au projet attribué.",
+      "layout": "checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Scénario : charger les responsables, terminer une tâche et vérifier la modification dans deux vues."
+        },
+        {
+          "type": "steps",
+          "title": "Checklist de démonstration",
+          "items": [
+            {
+              "title": "Middleware",
+              "text": "Tracer tasks/completed avec l’état avant et après."
+            },
+            {
+              "title": "Thunk",
+              "text": "Charger les responsables et montrer un échec suivi d’une réussite."
+            },
+            {
+              "title": "DevTools",
+              "text": "Inspecter le Diff de la tâche puis retrouver son état précédent."
+            },
+            {
+              "title": "Store direct",
+              "text": "Observer la liste avec subscribe, lire getState puis se désabonner."
+            },
+            {
+              "title": "Classe React",
+              "text": "Relier TaskList avec connect, les tâches en props et une fonction complete."
+            },
+            {
+              "title": "Toolkit",
+              "text": "Assembler tasksSlice et usersSlice avec configureStore."
+            }
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Présenter le scénario illustratif.",
+          "Vérifier les six concepts sur le même parcours."
+        ],
+        "oral": "Commencez avec une tâche ouverte. Chargez les responsables, sélectionnez une tâche puis marquez-la terminée. Suivez son identifiant dans le payload, son indicateur completed dans le Diff et le résultat dans la liste connectée. Cette checklist sert de répétition : remplacez tâches et responsables par les entités du mini-projet attribué.",
+        "seconds": 70
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "mw",
+        "th",
+        "cs",
+        "connect"
+      ],
+      "staticExport": {
+        "layout": "checklist",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": false
+      }
+    },
+    {
+      "id": "conclusion",
+      "sectionId": "fin",
+      "title": "Merci pour votre attention",
+      "subtitle": "Que se passe-t-il entre un clic et le prochain affichage ?",
+      "layout": "closing",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "Le trajet à retenir",
+          "items": [
+            {
+              "title": "Déclencher",
+              "text": "React Redux fournit dispatch. L’action décrit l’événement."
+            },
+            {
+              "title": "Traiter",
+              "text": "Thunk orchestre l’attente. Le reducer calcule l’état après le passage des middlewares."
+            },
+            {
+              "title": "Vérifier",
+              "text": "Le store avertit ses abonnés. DevTools retrace la transition. Toolkit assemble ces pièces."
+            }
+          ]
+        },
+        {
+          "type": "references",
+          "refs": [
+            "devoir",
+            "cours",
+            "redux",
+            "rtk",
+            "rr"
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "points": [
+          "Reconstituer le flux avec l’auditoire.",
+          "Inviter à refaire une simulation."
+        ],
+        "oral": "Le composant connecté ou le hook sélectionne la valeur utile. Si cette valeur change après le dispatch, l’interface la reflète. Pour retrouver une erreur, inspectez le type, le payload et la différence d’état. Demandez enfin où placer un appel réseau et à quel endroit observer sa trace.",
+        "seconds": 40
+      },
+      "sourceRefs": [
+        "devoir",
+        "cours",
+        "redux",
+        "rtk",
+        "rr"
+      ],
+      "staticExport": {
+        "layout": "closing",
+        "blockOrder": [
+          0,
+          1
+        ],
+        "includeAcademicInfo": true
+      }
+    }
+  ],
+  "exportSettings": {
+    "aspectRatio": "16:9",
+    "editableElements": [
+      "text",
+      "shapes",
+      "connectors",
+      "code"
+    ],
+    "demoMode": "initialActionResult",
+    "includeSpeakerNotes": true
+  }
+}

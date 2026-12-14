@@ -51,6 +51,18 @@
       "icon": "infinity",
       "accent": "purple",
       "authors": ["Oussama Mouhhaje"]
+    },
+    {
+      "title": "Redux et son écosystème",
+      "description": "Suivre une action du composant React au store Redux et explorer les middlewares, Thunk, DevTools et Redux Toolkit avec cinq simulations interactives.",
+      "link": "/redux/",
+      "category": "Développement front-end",
+      "module": "M204 – Développement front-end",
+      "slides": 22,
+      "tags": ["Redux", "React", "Redux Toolkit"],
+      "icon": "code",
+      "accent": "purple",
+      "authors": ["Mohammed Rahali"]
     }
   ]
 }
