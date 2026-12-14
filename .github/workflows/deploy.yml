@@ -18,35 +18,168 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s globstar
 
+          # ─── Configuration ───────────────────────────
+          MAX_ATTEMPTS=6
+          RETRY_DELAY=2
+          CONNECT_TIMEOUT=10
+          TRANSFER_TIMEOUT=60
+          BASE_URL="ftp://$FTP_SERVER/dev202.site.je/htdocs"
+
+          # ─── Terminal colors ─────────────────────────
+          GREEN=$'\033[1;32m'
+          RED=$'\033[1;31m'
+          YELLOW=$'\033[1;33m'
+          CYAN=$'\033[1;36m'
+          GRAY=$'\033[0;90m'
+          BOLD=$'\033[1m'
+          RESET=$'\033[0m'
+
+          START_TIME=$SECONDS
+          UPLOADED=0
+          SKIPPED=0
+          FAILED=0
+          RETRIES=0
+          TOTAL_BYTES=0
+
+          FILES=()
+          FAILED_FILES=()
+
+          # ─── Collect eligible files ──────────────────
           while IFS= read -r -d '' file; do
-
             case "/$file" in
               */.git*|*/README.md|*/node_modules/*|*/.env*)
-                echo "Skipping: $file"
-                continue
+                SKIPPED=$((SKIPPED + 1))
+                ;;
+              *)
+                FILES+=("$file")
                 ;;
             esac
+          done < <(git ls-files -z)
 
-            echo "Uploading: $file"
+          TOTAL=${#FILES[@]}
 
-            curl \
-              --ssl-reqd \
-              --tlsv1.2 \
-              --tls-max 1.2 \
-              --ftp-pasv \
-              --ftp-create-dirs \
-              --retry 5 \
-              --retry-all-errors \
-              --retry-delay 5 \
-              --connect-timeout 15 \
-              --max-time 60 \
-              --user "$FTP_USERNAME:$FTP_PASSWORD" \
-              --upload-file "$file" \
-              "ftp://$FTP_SERVER/dev202.site.je/htdocs/$file"
+          printf "\n${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
+          printf "${BOLD}  🚀 WEBSITE DEPLOYMENT${RESET}\n"
+          printf "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n\n"
 
-            echo "Successfully uploaded: $file"
+          printf "  Protocol      : FTPS / TLS 1.2\n"
+          printf "  Files         : %s\n" "$TOTAL"
+          printf "  Excluded      : %s\n" "$SKIPPED"
+          printf "  Max attempts  : %s\n" "$MAX_ATTEMPTS"
+          printf "  Retry delay   : %ss\n\n" "$RETRY_DELAY"
+
+          # ─── Upload files ─────────────────────────────
+          INDEX=0
+
+          for file in "${FILES[@]}"; do
+            INDEX=$((INDEX + 1))
+            FILE_SIZE=$(stat -c%s "$file")
+            HUMAN_SIZE=$(numfmt --to=iec-i --suffix=B "$FILE_SIZE")
+            SUCCESS=false
+
+            printf "${CYAN}[%02d/%02d]${RESET} 📄 %s ${GRAY}(%s)${RESET}\n" \
+              "$INDEX" "$TOTAL" "$file" "$HUMAN_SIZE"
+
+            for ((attempt=1; attempt<=MAX_ATTEMPTS; attempt++)); do
+
+              if RESULT=$(curl \
+                --silent \
+                --show-error \
+                --ssl-reqd \
+                --tlsv1.2 \
+                --tls-max 1.2 \
+                --ftp-pasv \
+                --ftp-create-dirs \
+                --connect-timeout "$CONNECT_TIMEOUT" \
+                --max-time "$TRANSFER_TIMEOUT" \
+                --user "$FTP_USERNAME:$FTP_PASSWORD" \
+                --upload-file "$file" \
+                --write-out "%{time_total}s | %{speed_upload} B/s" \
+                "$BASE_URL/$file"); then
+
+                printf "        ${GREEN}✔ Uploaded${RESET} — %s\n" "$RESULT"
+
+                UPLOADED=$((UPLOADED + 1))
+                TOTAL_BYTES=$((TOTAL_BYTES + FILE_SIZE))
+                SUCCESS=true
+                break
+
+              else
+                EXIT_CODE=$?
+
+                printf "        ${RED}✖ Attempt %s/%s failed (curl %s)${RESET}\n" \
+                  "$attempt" "$MAX_ATTEMPTS" "$EXIT_CODE"
+
+                if (( attempt < MAX_ATTEMPTS )); then
+                  RETRIES=$((RETRIES + 1))
+
+                  printf "        ${YELLOW}↻ Retrying in %ss...${RESET}\n" \
+                    "$RETRY_DELAY"
+
+                  sleep "$RETRY_DELAY"
+                fi
+              fi
+
+            done
+
+            if [[ "$SUCCESS" != "true" ]]; then
+              FAILED=$((FAILED + 1))
+              FAILED_FILES+=("$file")
+
+              printf "        ${RED}✖ Upload permanently failed${RESET}\n"
+            fi
+
+            printf "\n"
+
+            # Small pause to avoid overwhelming the FTP server.
             sleep 1
 
-          done < <(git ls-files -z)
+          done
+
+          # ─── Deployment summary ───────────────────────
+          DURATION=$((SECONDS - START_TIME))
+          TRANSFERRED=$(numfmt --to=iec-i --suffix=B "$TOTAL_BYTES")
+
+          printf "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
+          printf "${BOLD}  📊 DEPLOYMENT SUMMARY${RESET}\n"
+          printf "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n\n"
+
+          printf "  ${GREEN}✔ Uploaded     : %s/%s${RESET}\n" "$UPLOADED" "$TOTAL"
+          printf "  ${GRAY}↪ Excluded     : %s${RESET}\n" "$SKIPPED"
+          printf "  ${YELLOW}↻ Retries      : %s${RESET}\n" "$RETRIES"
+          printf "  ${RED}✖ Failed       : %s${RESET}\n" "$FAILED"
+          printf "  📦 Transferred  : %s\n" "$TRANSFERRED"
+          printf "  ⏱ Duration     : %ss\n\n" "$DURATION"
+
+          # ─── GitHub Actions job summary ────────────────
+          if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+            {
+              echo "## 🚀 Website deployment"
+              echo ""
+              echo "| Metric | Result |"
+              echo "|---|---:|"
+              echo "| Uploaded | $UPLOADED/$TOTAL |"
+              echo "| Excluded | $SKIPPED |"
+              echo "| Retries | $RETRIES |"
+              echo "| Failed | $FAILED |"
+              echo "| Transferred | $TRANSFERRED |"
+              echo "| Duration | ${DURATION}s |"
+
+              if (( FAILED > 0 )); then
+                echo ""
+                echo "### ❌ Failed files"
+                printf -- '- %s\n' "${FAILED_FILES[@]}"
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          # ─── Final status ─────────────────────────────
+          if (( FAILED > 0 )); then
+            printf "${RED}Deployment completed with errors.${RESET}\n"
+            printf "Failed file: %s\n" "${FAILED_FILES[@]}"
+            exit 1
+          fi
+
+          printf "${GREEN}${BOLD}🎉 DEPLOYMENT SUCCESSFUL${RESET}\n"
+          printf "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
