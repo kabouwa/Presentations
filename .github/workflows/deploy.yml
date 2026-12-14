@@ -10,8 +10,10 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Deploy project
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Deploy website
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        env:
+          NODE_OPTIONS: "--tls-max-v1.2"
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
@@ -29,5 +31,3 @@ jobs:
             **/README.md
             **/node_modules/**
             **/.env*
-        
-        
